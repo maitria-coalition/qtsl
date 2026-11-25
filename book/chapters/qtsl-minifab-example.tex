@@ -2137,7 +2137,15 @@ $648/7\approx 92.57$ per week under the counted-boundary mix condition.
 \emph{Assurance:} Two checkers accepted the finite-boundary result on
 the current draft of the geolog-lambda kernel. The rate interpretation
 is a mathematical consequence under the stated limiting conditions;
-the maintenance premise is not derived from the calendar.
+the maintenance premise is not derived from the calendar. It also
+excludes some policies that Kempf's rules permit: after a window closes
+with its maintenance undone, the technician may still decide to do it
+or not, so a policy that never maintains and leaves lithography idle
+breaks the premise for every bounded $B$. And it charges one
+maintenance per window, which is the stricter of two readings of
+Kempf's window rule. Under the other reading one late maintenance can
+cover two windows; a designed but unproved charged-time argument would
+then give about $1269/14\approx 90.64$ good lots per week.
 
 A separate counting argument applies to failure-free runs under strict
 lithography maintenance and three whole 60-minute off-blocks for the
@@ -2162,7 +2170,9 @@ lemmas are prose arguments.
   Kempf's mix. Run containment and interval/counting lemmas are prose.
 \item Along qualifying cumulative-mix boundaries, with the busy-time
   maintenance premise and bounded $B$: $69/7840$ good lots per minute,
-  or $621/7\approx 88.71$ a week. Without that premise, the reported
+  or $621/7\approx 88.71$ a week. That premise assumes the stricter
+  reading of the maintenance window rule and excludes policies that
+  skip maintenance. Without that premise, the reported
   counted-boundary consequence is $648/7\approx 92.57$ a week.
 \end{itemize}
 
