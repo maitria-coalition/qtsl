@@ -81965,12 +81965,14 @@ milliseconds.
 
 Section~\ref{sec:minifab-line} concerns the earlier simplified net.
 The models below restore features of Kempf's specification in stages.
-We report what was established by 2026-11-24. A \emph{good lot} is a
-finished lot of product Pa or Pb; test outputs are not counted. For an
-individual theorem, ``checked by two checkers'' means that the reference
-checker and an independently written checker accepted its proof with
-byte-identical output. For the every-$N$ result below, this applies to
-each link separately.
+We report what was established by 2026-11-28. A \emph{good lot} is a
+finished lot of product Pa or Pb; test outputs are not counted. In these
+models one round represents one minute. For an individual theorem,
+``checked by two checkers'' means that the reference checker and one
+independently written checker accepted its proof with byte-identical
+output; ``checked by four checkers'' means that the reference checker
+and three independently written checkers did so. For the unbatched
+result in item~1, two checkers accepted each link separately.
 
 \paragraph{1. The earliest possible step-5 target, for every $N$, on a
 parallel-tick net.}\label{par:minifab-kempf-everyN}
@@ -81984,10 +81986,11 @@ $N$.
 
 For every initial lot count $N$, any run of the open net that reaches
 the step-5 target $f_4=N$ at a slot-0 boundary does so at round
-$L^\ast(N)$ or later. This includes policies that read $N$ or idle.
-One controller reaches that target at round $L^\ast(N)$ for every $N$.
-The target is already met at round zero when $N=0$. Thus one controller
-attains the earliest possible step-5 target at every $N$ at once.
+$L^\ast(N)$ or later. The net is \emph{open}: its policy may wait,
+and may also read $N$. One controller reaches that target at round
+$L^\ast(N)$ for every $N$. The target is already met at round zero when
+$N=0$. Thus one controller attains the earliest possible step-5 target
+at every $N$ at once.
 
 \emph{Assurance:} The argument composes 38 proof links. The reference
 checker and at least one independent checker accepted each link, and a
@@ -81998,25 +82001,57 @@ policies by this step-5 objective, a policy is non-dominated exactly
 when it meets every $L^\ast(N)$. The order argument is in prose, not
 yet a single Semantic Universe judgment.
 
-\paragraph{2. Optimal times to the $N$-th step-5 completion with
-batching, then with loading and setups, for finitely many $N$.}
-Adding diffusion batches of exactly three lots at steps~1 and~5: for
-the 21 cases $N = 3m$ with $1 \le m \le 21$, the optimal time to the
-$N$-th step-5 completion is
-$\max(560 + 55N,\; 80N + 15\,(m \bmod 2))$. Adding as well the loading
-and unloading of each batch and the 10-minute setup whenever the
-lithography tool changes step: for the 12 cases $N = 3m$ with
-$1 \le m \le 12$, it is $\max(740 + 75N,\; 100N + 15\,(m \bmod 2))$.
-We take the lithography tool to start set up for step~3, a modelling
-choice.
+\paragraph{2. Lower bounds for every batch count; exact times for
+finitely many counts.}\label{par:minifab-kempf-batched}
+Start with $N=3m$ lots in the input queue, where $m$ is a positive
+integer. The \emph{batch-only net} adds diffusion batches of exactly
+three lots at steps~1 and~5. No run completes step~5 for all $N$ lots
+before round
+\[
+  L_{\rm batch}(m) =
+  \max\bigl(560 + 55N,\; 80N + 15\,[m\text{ odd},\ m \le 21]\bigr).
+\]
+For each $1\le m\le39$, a run does so exactly at that round. The
+\emph{loading-and-setup net} adds loading and unloading of each batch
+and a 10-minute setup whenever the lithography tool changes step. No run
+of that net completes step~5 for all $N$ lots before round
+\[
+  L_{\rm setup}(m) =
+  \max\bigl(740 + 75N,\; 100N + 15\,[m\text{ odd},\ m \le 25]\bigr).
+\]
+For each $1\le m\le39$, a run does so exactly at that round. Each
+bracket is $1$ when both conditions inside it hold and $0$ otherwise.
+The lithography tool starts set up for step~3, a modelling choice.
 
-\emph{Assurance:} For the batch-only net, a CakeML-verified checker
-accepted the LRAT refutations of the encoded relaxed problems. For the
-model with loading and setups, the lower bounds use LRAT and z3 on a
-relaxation. The floor arguments rely on the encodings and on prose
-arguments that the relaxations contain every run. Trusted Rust replay
-checks a matching schedule for each listed $N$. These are separate
-results for the listed values, not every-$N$ theorems.
+Among the replayed cases, first-batch-first-served attains these bounds
+for even $m$ through $40$ and for odd $m$ through $21$ on the
+batch-only net or $25$ on the loading-and-setup net. At the larger odd
+counts tested, it finishes 15 rounds late; particular schedules that
+balance the two diffusion machines' total work attain $80N$ and
+$100N$, respectively. These finite schedules disprove the former
+formula that added 15 rounds at every odd $m$. Attainment of the
+displayed bounds for every positive $m$ remains a conjecture. In the
+tested cases where diffusion determines the bound, each diffusion
+machine runs its step-1 batches and then its step-5 batches. It remains
+to prove that, at larger counts, enough lots have passed through the
+intervening steps by every proposed step-5 start.
+
+\emph{Assurance:} The $80N$ and $100N$ lower bounds are one theorem
+each, for every $m$, on a relaxation: a model with constraints removed
+that keeps only the two diffusion machines. Each was checked by four
+checkers on the 6 November 2026 version of the geolog-lambda kernel.
+The extra 15 rounds at each odd $m$ up to $21$ (respectively $25$) is a
+separate theorem for each such $m$, checked by at least two checkers;
+the last cases use relaxations retaining delay or lithography
+information. Where the first term of the maximum is larger
+($m\le7$, respectively $m\le9$), the lower bound rests on solver
+results for relaxed problems. For the batch-only net, a CakeML-verified
+checker accepted LRAT certificates of unsatisfiability; for the
+loading-and-setup net, the checks use LRAT certificates and Z3.
+The argument that a run of either net reaching its target gives a run of
+the relevant relaxation reaching the corresponding target in the same
+round is in prose. Trusted Rust replay checks a matching schedule for
+each $1\le m\le39$ on each net.
 
 \paragraph{3. A full week on the capped model, with the run's own
 calendar inside the theorem.}
@@ -82027,7 +82062,8 @@ at those two boundaries. A second run produces exactly $51$ Pa, $30$ Pb
 and $3$ test outputs between minutes $10080$ and $20160$: $84$ outputs,
 of which $81$ are good lots. Its non-sink coordinates likewise agree at
 the two week boundaries. Neither measured week begins at cold start; the
-first run is all-Pa, a choice allowed by the free-mix model.
+first run is all-Pa, a choice allowed by the free-mix model, which has
+no prescribed product proportions.
 
 For each finite run the checked statement applies to that run's own
 decisions through the end of the measured week: it checks release
@@ -82038,31 +82074,53 @@ encoded spacing. The start-to-start maintenance spacing rule and the
 
 \emph{Assurance:} Each finite run-and-calendar statement is a single
 theorem accepted by the reference checker and an independently written
-checker on the current draft of the geolog-lambda kernel.
+checker on the round-4 draft of the geolog-lambda kernel.
 Correspondence between the encoding and Kempf's source table is
 encoder-derived. Neither theorem proves that the week can be iterated
 with the required calendar phase and cross-boundary history; neither
-proves a long-run rate.
+proves a long-run rate. For the second run, the entire timed subtree and
+all ordinary non-sink coordinates agree at minutes $10080$ and $20160$;
+the clock advances by $10080$, and the Pa, Pb and test outputs increase
+by $51$, $30$ and $3$. Two checkers accepted that concrete match and one
+finite extension to the next cut on version~0.6 of the kernel.
+On the round-4 draft, two checkers accepted a conditional theorem: given
+the match, for every natural $n$ there is a finite extension with the
+stated $n$-week increases in time and outputs. The concrete match has not
+been applied to that theorem on the same kernel. Calendar legality has
+not been established for the extended weeks. Unconditional $n$-fold
+repetition, an infinite periodic run and a long-run rate do not follow.
 
 \paragraph{4. Upper bounds and their hypotheses.}
-For every run of the capped encoding used for this bound, under any
-policy, consider a counted initial or close boundary at time $r$ whose
-cumulative outputs satisfy the $51{:}30{:}3$ mix condition. If
-cumulative lithography busy time is at most $720\cdot\mathit{pm}+B$,
-where $\mathit{pm}$ counts maintenance starts, then
+For every run of the capped, failure-free encoding used for this bound,
+under any policy, consider a counted initial or close boundary at time
+$r$ whose cumulative Pa, Pb and test outputs are in the ratio
+$51{:}30{:}3$. If cumulative lithography busy time is at most
+$720\cdot\mathit{pm}+B$, where $\mathit{pm}$ counts maintenance starts,
+then
 \[
   7840 \cdot \mathit{good} \;\le\; 69\,r + 3B + 3888 .
 \]
-Along qualifying boundaries with $r\to\infty$ and bounded $B$, division
-by $r$ gives a limsup of cumulative good output per minute of at most
-$69/7840$, equivalent to $621/7\approx 88.71$ good lots per week. The
-reported bound without the busy-time maintenance premise gives
-$648/7\approx 92.57$ per week under the counted-boundary mix condition.
+Along such boundaries with $r\to\infty$ and bounded $B$ (or $B=o(r)$),
+division by $r$ gives a limiting upper bound on cumulative good output
+per minute of $69/7840$, equivalent to $621/7$ (about $88.71$) good lots
+per week. Without the busy-time maintenance premise, the reported
+limiting upper bound is $648/7$ (about $92.57$) per week, still under
+the counted-boundary mix condition.
 
 \emph{Assurance:} Two checkers accepted the finite-boundary result on
-the current draft of the geolog-lambda kernel. The rate interpretation
+the round-4 draft of the geolog-lambda kernel. The rate interpretation
 is a mathematical consequence under the stated limiting conditions;
-the maintenance premise is not derived from the calendar.
+the maintenance premise is not derived from the calendar. With bounded
+$B$, it asks for maintenance starts to keep pace at one 30-minute
+maintenance per 720 minutes of lithography busy time, the rate
+associated with the stricter maintenance-window reading. Under the other
+reading one late maintenance can cover two windows. Whether every policy
+Kempf permits satisfies the busy-time premise with a bounded constant is
+not established. Under the other reading, a designed but unproved
+plant-level charged-time argument would give a limiting upper bound of
+$1269/14$ (about $90.64$) good lots per week at that mix.
+Here charged time counts rounds in which the lithography tool is doing
+maintenance or is blocked by an unmet window and not advancing a lot.
 
 A separate counting argument applies to failure-free runs under strict
 lithography maintenance and three whole 60-minute off-blocks for the
@@ -82072,6 +82130,45 @@ Kempf's mix, equivalent to about $89.51$ and $86.32$ good lots per
 week. A program checks the model-shape premises and exact counting-LP
 arithmetic; containment of all such runs and the interval/counting
 lemmas are prose arguments.
+
+\paragraph{5. Failures.}
+Kempf's implanters fail at random. Two partial results are established.
+First, consider an abstraction of the capped net with open supply that
+keeps the lithography tool's work and allows lots that have finished
+step~3 to be scrapped before step~6. For every $N$, at every reachable
+round boundary of this abstraction at round $r$ with $N$ good lots
+finished, whatever was released or scrapped,
+\[
+  105\,N + 105\,t + c \;\le\; r ,
+\]
+where $t$ counts finished test lots and $c$ counts rounds in which no
+lot-processing step advances on the lithography tool, including held
+countdowns and maintenance. This is a single theorem checked on the
+round-4 draft of the geolog-lambda kernel, about a nondeterministic
+abstraction; it is not yet a proof-checked throughput bound on the
+stochastic plant. That every run of the plant maps to a suitable run of
+the abstraction is argued in prose. The checkers also verified stronger
+inequalities under additional assumptions on these same boundaries; we
+have not established those assumptions for the plant.
+
+Second, take free mix and an empty fab, with a one-minute-grid failure
+law. Each implanter has a calendar-age threshold drawn between $1440$
+and $4560$ minutes since its last repair; failure occurs only during a
+run on that implanter. Repair lasts between $360$ and $480$ minutes,
+and the threshold is redrawn at repair end. The threshold is not a
+promise that an idle implanter fails by minute $4560$. A specific
+recovery policy using only Pa finishes at least $T/1152-12$ good lots
+by minute $T$, for every nonnegative integer $T$ and every failure
+sequence supported by this law. Hence the optimal long-run expected
+rate is at least $5/4$ good lots per day. A separate all-policy upper
+bound on that long-run expected rate is $12.80$ good lots per day,
+rounded, under the stricter maintenance reading. A trusted program
+checks the component schedules for the one-policy lower bound; summing
+their contributions and taking expectations is a prose argument. For
+the upper bound, trusted arithmetic checks are combined with a prose
+argument covering every plant run. Neither is an end-to-end
+proof-checker result. For the accumulated-running-time failure clock,
+no positive throughput lower bound is certified here.
 
 \paragraph{Good lots produced in one checked finite week after warm-up.}
 \begin{itemize}
@@ -82085,10 +82182,15 @@ lemmas are prose arguments.
   $105/11824$ good lots per minute, about $89.51$ a week, for free
   mix; $405/47296$ good lots per minute, about $86.32$ a week, at
   Kempf's mix. Run containment and interval/counting lemmas are prose.
-\item Along qualifying cumulative-mix boundaries, with the busy-time
-  maintenance premise and bounded $B$: $69/7840$ good lots per minute,
-  or $621/7\approx 88.71$ a week. Without that premise, the reported
-  counted-boundary consequence is $648/7\approx 92.57$ a week.
+\item Along counted boundaries where cumulative outputs are in the
+  ratio $51{:}30{:}3$, with time tending to infinity, the busy-time
+  maintenance premise and bounded $B$: a limiting upper bound of
+  $69/7840$ good lots per minute, or $621/7$ (about $88.71$) a week.
+  The premise requires maintenance starts to keep pace with busy time
+  at the rate associated with the stricter window reading. Whether every
+  policy Kempf permits satisfies it with bounded $B$ is not established.
+  Without that premise, the reported limiting upper bound under the
+  counted-boundary mix condition is $648/7$ (about $92.57$) a week.
 \end{itemize}
 
 The finite weeks and the upper bounds answer different questions. We
@@ -82096,11 +82198,13 @@ have not established a long-run optimality interval at either mix.
 
 \paragraph{Not yet established.}
 Not yet established here are an optimal policy for Kempf's full
-specification including failures; an every-$N$ step-5 theorem for either
-batched net; indefinite calendar-valid repetition of the two measured
-weeks; a checked long-run-rate judgment; checked correspondence from
-Kempf's table to the encoding; and a single Semantic Universe judgment
-of non-domination for the item-1 controller.
+specification including failures; an end-to-end proof-checked bound on
+good-lot throughput of the stochastic plant with failures; a schedule
+attaining the lower bound for each positive batch count on either net;
+indefinite calendar-valid repetition of the two measured weeks; a checked
+long-run-rate judgment; checked correspondence from Kempf's table to the
+encoding; and a single Semantic Universe judgment of non-domination for
+the item-1 controller.
 
 \section{The construction in TypeScript}
 \label{sec:minifab-ts}
