@@ -2047,7 +2047,8 @@ models one round represents one minute. For an individual theorem,
 independently written checker accepted its proof with byte-identical
 output; ``checked by four checkers'' means that the reference checker
 and three independently written checkers did so. For the unbatched
-result in item~1, two checkers accepted each link separately.
+result in item~1, the reference checker and at least one independent
+checker accepted each link separately.
 
 \paragraph{1. The earliest possible step-5 target, for every $N$, on a
 parallel-tick net.}\label{par:minifab-kempf-everyN}
@@ -2103,8 +2104,8 @@ for even $m$ through $40$ and for odd $m$ through $21$ on the
 batch-only net or $25$ on the loading-and-setup net. At the larger odd
 counts tested, it finishes 15 rounds late; particular schedules that
 balance the two diffusion machines' total work attain $80N$ and
-$100N$, respectively. These finite schedules disprove the former
-formula that added 15 rounds at every odd $m$. Attainment of the
+$100N$, respectively. These finite schedules show that the 15-round
+term does not persist at every odd $m$. Attainment of the
 displayed bounds for every positive $m$ remains a conjecture. In the
 tested cases where diffusion determines the bound, each diffusion
 machine runs its step-1 batches and then its step-5 batches. It remains
@@ -2122,7 +2123,8 @@ information. Where the first term of the maximum is larger
 ($m\le7$, respectively $m\le9$), the lower bound rests on solver
 results for relaxed problems. For the batch-only net, a CakeML-verified
 checker accepted LRAT certificates of unsatisfiability; for the
-loading-and-setup net, the checks use LRAT certificates and Z3.
+loading-and-setup net, the lower bounds on the relaxed problems rest on
+LRAT certificates and on Z3.
 The argument that a run of either net reaching its target gives a run of
 the relevant relaxation reaching the corresponding target in the same
 round is in prose. Trusted Rust replay checks a matching schedule for
@@ -2153,7 +2155,7 @@ checker on the round-4 draft of the geolog-lambda kernel.
 Correspondence between the encoding and Kempf's source table is
 encoder-derived. Neither theorem proves that the week can be iterated
 with the required calendar phase and cross-boundary history; neither
-proves a long-run rate. For the second run, the entire timed subtree and
+proves a long-run rate. For the second run, all timer data and
 all ordinary non-sink coordinates agree at minutes $10080$ and $20160$;
 the clock advances by $10080$, and the Pa, Pb and test outputs increase
 by $51$, $30$ and $3$. Two checkers accepted that concrete match and one
@@ -2268,8 +2270,12 @@ no positive throughput lower bound is certified here.
   counted-boundary mix condition is $648/7$ (about $92.57$) a week.
 \end{itemize}
 
-The finite weeks and the upper bounds answer different questions. We
-have not established a long-run optimality interval at either mix.
+The finite weeks and the failure-free upper bounds answer different
+questions. For the failure-free models we have not established a
+long-run optimality interval at either mix. For free mix with failures,
+item~5 gives only the wide range $5/4$ to $12.80$ good lots per day (the
+upper figure under the stricter maintenance reading), with prose steps
+on both sides.
 
 \paragraph{Not yet established.}
 Not yet established here are an optimal policy for Kempf's full
