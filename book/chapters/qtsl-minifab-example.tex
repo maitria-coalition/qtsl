@@ -2040,12 +2040,13 @@ milliseconds.
 
 Section~\ref{sec:minifab-line} concerns the earlier simplified net.
 The models below restore features of Kempf's specification in stages.
-We report what was established by 2026-11-24. A \emph{good lot} is a
+We report what was established by 2026-11-28. A \emph{good lot} is a
 finished lot of product Pa or Pb; test outputs are not counted. For an
 individual theorem, ``checked by two checkers'' means that the reference
 checker and an independently written checker accepted its proof with
-byte-identical output. For the every-$N$ result below, this applies to
-each link separately.
+byte-identical output; ``checked by four checkers'' means the reference
+checker and three independently written checkers. For the every-$N$
+result below, this applies to each link separately.
 
 \paragraph{1. The earliest possible step-5 target, for every $N$, on a
 parallel-tick net.}\label{par:minifab-kempf-everyN}
@@ -2074,24 +2075,37 @@ when it meets every $L^\ast(N)$. The order argument is in prose, not
 yet a single Semantic Universe judgment.
 
 \paragraph{2. Optimal times to the $N$-th step-5 completion with
-batching, then with loading and setups, for finitely many $N$.}
-Adding diffusion batches of exactly three lots at steps~1 and~5: for
-the 21 cases $N = 3m$ with $1 \le m \le 21$, the optimal time to the
-$N$-th step-5 completion is
-$\max(560 + 55N,\; 80N + 15\,(m \bmod 2))$. Adding as well the loading
-and unloading of each batch and the 10-minute setup whenever the
-lithography tool changes step: for the 12 cases $N = 3m$ with
-$1 \le m \le 12$, it is $\max(740 + 75N,\; 100N + 15\,(m \bmod 2))$.
+batching, then with loading and setups.}\label{par:minifab-kempf-batched}
+Adding diffusion batches of exactly three lots at steps~1 and~5, write
+$N = 3m$. For every $m$, every run of the open net reaches the $N$-th
+step-5 completion no earlier than
+$\max\bigl(560 + 55N,\; 80N + 15\,[m \text{ odd},\ m \le 21]\bigr)$,
+and for every $m \le 39$ some run reaches it exactly then. Adding as
+well the loading and unloading of each batch and the 10-minute setup
+whenever the lithography tool changes step, the same holds with
+$\max\bigl(740 + 75N,\; 100N + 15\,[m \text{ odd},\ m \le 25]\bigr)$.
 We take the lithography tool to start set up for step~3, a modelling
-choice.
+choice. First-batch-first-served attains these times for even $m$ and
+for odd $m$ up to $21$ (respectively $25$). At larger odd $m$ it
+finishes 15 minutes late, and a policy that divides the step-1 and
+step-5 batches so that the two diffusion machines carry equal total
+work attains $80N$ (respectively $100N$). That these times are optimal
+for every $m$ is a conjecture: in the replayed cases the attaining
+schedules have a simple two-phase shape, but one inequality needed to
+show that this shape never waits for lots at larger $m$ is unproved.
 
-\emph{Assurance:} For the batch-only net, a CakeML-verified checker
-accepted the LRAT refutations of the encoded relaxed problems. For the
-model with loading and setups, the lower bounds use LRAT and z3 on a
-relaxation. The floor arguments rely on the encodings and on prose
-arguments that the relaxations contain every run. Trusted Rust replay
-checks a matching schedule for each listed $N$. These are separate
-results for the listed values, not every-$N$ theorems.
+\emph{Assurance:} The $80N$ and $100N$ lower bounds are one theorem
+each, for every $m$, on a relaxation that keeps only the two diffusion
+machines; each was checked by four checkers on the geolog-lambda
+kernel of early November 2026. The extra 15 minutes at each odd $m$ up
+to $21$ (respectively $25$) is a separate theorem for each such $m$,
+checked by at least two checkers. Where the first term of the maximum
+is the larger ($m \le 7$, respectively $m \le 9$), the lower bound
+rests on LRAT refutations of encoded relaxed problems, accepted by a
+CakeML-verified checker for the batch-only net; for the model with
+loading and setups they use LRAT and z3. That each relaxation contains
+every run of its net is argued in prose. Trusted Rust replay checks a
+matching schedule for each $m \le 39$.
 
 \paragraph{3. A full week on the capped model, with the run's own
 calendar inside the theorem.}
@@ -2117,7 +2131,14 @@ checker on the current draft of the geolog-lambda kernel.
 Correspondence between the encoding and Kempf's source table is
 encoder-derived. Neither theorem proves that the week can be iterated
 with the required calendar phase and cross-boundary history; neither
-proves a long-run rate.
+proves a long-run rate. For the second run, the timed part of the state
+at minute $20160$ also equals the timed part at minute $10080$, with
+the clock advanced by $10080$ and the Pa, Pb and test outputs by $51$,
+$30$ and $3$; this match is a single theorem checked by two checkers on
+version~0.6 of the geolog-lambda kernel. A proof that the week then
+repeats any number of times has been checked only on a different draft
+of the kernel, with the match as a premise, so repetition is not yet
+established.
 
 \paragraph{4. Upper bounds and their hypotheses.}
 For every run of the capped encoding used for this bound, under any
@@ -2156,6 +2177,36 @@ week. A program checks the model-shape premises and exact counting-LP
 arithmetic; containment of all such runs and the interval/counting
 lemmas are prose arguments.
 
+\paragraph{5. Failures.}
+Kempf's implanters fail at random. Two partial results are established.
+First, consider an abstraction of the capped net that keeps the
+lithography tool's work and lets any lot that has finished step~3 be
+lost before step~6. For every $N$, at every reachable boundary at round
+$r$ with $N$ good lots finished, whatever was lost,
+\[
+  105\,N + 105\,t + c \;\le\; r ,
+\]
+where $t$ counts finished test lots and $c$ counts rounds in which the
+lithography tool performs no lot operation. This is a single theorem,
+checked by four checkers on the current draft of the geolog-lambda
+kernel, about a nondeterministic abstraction; it is not yet a bound on
+the stochastic plant. That every run of the plant maps to a run of the
+abstraction is argued in prose, and the rate bounds that follow from
+the inequality rest on unproved charged-time premises like the one in
+item~4.
+
+Second, for free mix from an empty fab, read each implanter's failure
+clock as calendar time since its last repair, with the time to failure
+between $1440$ and $4560$ minutes and repairs between $360$ and $480$
+minutes. A specific recovery policy then finishes at least
+$T/1152 - 12$ good lots by minute $T$, for every $T$ and every failure
+sequence the model allows, so the optimal expected rate is at least
+$5/4$ good lots per day. A separate upper bound, valid for every run,
+caps it at $12.80$ per day under the stricter maintenance reading.
+Both are checked by trusted programs, with the remaining steps argued in
+prose. If the failure clock instead counts accumulated running time, no
+lower bound is established.
+
 \paragraph{Good lots produced in one checked finite week after warm-up.}
 \begin{itemize}
 \item $87$ good lots, all Pa, in the free-mix model.
@@ -2181,8 +2232,9 @@ have not established a long-run optimality interval at either mix.
 
 \paragraph{Not yet established.}
 Not yet established here are an optimal policy for Kempf's full
-specification including failures; an every-$N$ step-5 theorem for either
-batched net; indefinite calendar-valid repetition of the two measured
+specification including failures; a bound on the stochastic plant with
+failures checked by proof checkers; a matching upper bound for every
+$m$ on either batched net; indefinite calendar-valid repetition of the two measured
 weeks; a checked long-run-rate judgment; checked correspondence from
 Kempf's table to the encoding; and a single Semantic Universe judgment
 of non-domination for the item-1 controller.
