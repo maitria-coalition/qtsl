@@ -82005,8 +82005,8 @@ checker; all 38 links ran on the version of the kernel current on
 6--9 November 2026.} The conclusion is assembled from the recorded
 acceptances; equivalence to one inlined proof was not checked. For the
 pointwise comparison of admissible policies by this step-5 objective, a
-policy is non-dominated exactly when it meets every $L^\ast(N)$. That
-order argument is argued in prose; it is not yet a single Semantic
+policy is non-dominated exactly when it meets every $L^\ast(N)$. The
+policy characterization is argued in prose; it is not yet a single Semantic
 Universe judgment.
 
 \paragraph{2. Lower bounds for every batch count; exact times for
@@ -82058,9 +82058,7 @@ lower bound on each relaxed problem is checked by a trusted program:
 for the batch-only net, a CakeML-verified checker accepted LRAT
 certificates of unsatisfiability; for the loading-and-setup net, the
 bounds rest on LRAT certificates and on the Z3 solver.\footnote{Row~2c
-of Table~\ref{tab:minifab-assurance}.} The argument that a run of either net reaching its
-target gives a run of the relevant relaxation reaching the
-corresponding target in the same round is argued in prose. A matching
+of Table~\ref{tab:minifab-assurance}.} The transfer from each net to its relaxation is argued in prose. A matching
 schedule for each $1\le m\le39$ on each net is checked by a trusted
 program, a schedule replay written in Rust.
 
@@ -82086,34 +82084,30 @@ encoded spacing. The start-to-start maintenance spacing rule and the
 For the second run, all timer data and all ordinary non-sink
 coordinates agree at minutes $10080$ and $20160$: the clock advances by
 $10080$, and the Pa, Pb and test outputs increase by $51$, $30$ and
-$3$. That run therefore extends. For every natural number $n$, the run
-continues from minute $20160$ to minute $20160 + 10080\,n$, ending at a
-week boundary, and over those $n$ weeks its Pa, Pb and test outputs
-increase by exactly $51n$, $30n$ and $3n$: exactly $81n$ good lots.
-Whether these extended weeks are calendar-legal --- whether they keep
-the maintenance windows, operator breaks and release schedule that a
-run permitted by Kempf's specification must follow --- is open. An
-infinite periodic run and a long-run rate do not follow either, since
-each $n$ has its own extension.
+$3$. The match and one finite extension from the second cut to minute
+$30240$ are checked in geolog. A second theorem, also checked in geolog,
+says that, given the match, for every natural number $n$ there is a
+finite extension from minute $20160$ to minute $20160 + 10080\,n$,
+with exactly $51n$ Pa, $30n$ Pb and $3n$ test outputs: $81n$ good lots.
+The two proofs use different kernel versions; the concrete match has not
+discharged the premise in a checked proof. Whether these extended weeks
+are calendar-legal --- whether they keep the maintenance windows,
+operator breaks and release schedule that a run permitted by Kempf's
+specification must follow --- is open. No infinite periodic run or
+long-run rate is established.
 
 \emph{Assurance:} Each finite run-and-calendar statement is a single
 theorem checked in geolog.\footnote{Rows~3a and~3b of
 Table~\ref{tab:minifab-assurance}: the reference checker and one independently written
 checker accepted each, on the round-4 draft of the kernel.}
 Correspondence between the encoding and Kempf's source table is derived
-by the encoder program and is not checked. The $n$-week extension
-follows by one application of modus ponens from two theorems, each
-checked in geolog: the match between minutes $10080$ and $20160$, and a
-theorem that, given such a match, the run extends for every $n$ with the
-stated increases in time and outputs.\footnote{Rows~3c and~3d of
-Table~\ref{tab:minifab-assurance}. The two theorems were checked on different versions of
-the kernel: the match, together with one finite extension to the next
-week boundary, on version~0.6, and the conditional $n$-week theorem on
-the round-4 draft; in each case the reference checker and one
-independently written checker accepted the proof. The statement of the
-match is the premise of the $n$-week theorem, but the final modus ponens
-step is not itself contained in a checked proof, because no single
-proof yet cites both theorems on one kernel version.} Neither
+by the encoder program and is not checked. The match and its one-week extension, and the conditional $n$-week
+statement, are checked separately.\footnote{Rows~3c--3e of
+Table~\ref{tab:minifab-assurance}. The match and one finite extension
+were checked on version~0.6 of the kernel; the conditional $n$-week
+theorem was checked on the round-4 draft. In each case the reference
+checker and one independently written checker accepted the proof. The
+concrete match has not discharged the premise in a checked proof.} Neither
 calendar theorem proves that the week can be iterated with the required
 calendar phase and cross-boundary history.
 
@@ -82136,7 +82130,7 @@ the counted-boundary mix condition.
 
 \emph{Assurance:} The finite-boundary result is checked in
 geolog.\footnote{Row~4a of Table~\ref{tab:minifab-assurance}.} The rate interpretation
-is a mathematical consequence under the stated limiting conditions;
+is argued in prose under the stated limiting conditions;
 the maintenance premise is not derived from the calendar. With bounded
 $B$, it asks for maintenance starts to keep pace at one 30-minute
 maintenance per 720 minutes of lithography busy time, the rate
@@ -84510,10 +84504,11 @@ The reference checker is the kernel's reference implementation; \emph{a},
 checker~\emph{a} compiled for 64-bit memory, used when a proof is too large
 for~\emph{a}. A checker that \emph{abstains} returns no verdict, for example
 because the proof exceeds its capacity; it neither accepts nor refuses.
-For every geolog row, the accepting checkers produced byte-identical output,
-and must-refuse controls (the same proof with one premise omitted, or with a
-conclusion changed to a false one) were refused. The receipts, replay
-scripts and controls are kept with the geolog-lambda development.
+Where recorded for an individual proof packet, the accepting checkers
+produced byte-identical output. The recorded must-refuse controls (the same
+proof with one premise omitted, or with a conclusion changed to a false one)
+were refused. The receipts, replay scripts and controls are kept with the
+geolog-lambda development.
 
 \begin{landscape}
 \begin{table}
@@ -84528,7 +84523,7 @@ section~\ref{sec:minifab-kempf}.}
 Row & Result & Level & What was run & Kernel version & Accepted by \\
 \midrule
 1 & Item 1: earliest step-5 target for every $N$ &
-  checked in geolog; definition agreement by a trusted program &
+  each link checked in geolog; definition agreement by a trusted program &
   38 proof links, each run by the reference checker and by independent
   checkers; a separate check that the links' shared definitions agree;
   the conclusion assembled from the recorded acceptances (equivalence to
@@ -84540,12 +84535,14 @@ Row & Result & Level & What was run & Kernel version & Accepted by \\
   checked in geolog &
   one theorem for each net, on its two-diffusion-machine relaxation &
   6 November 2026 &
-  reference checker, \emph{a}, \emph{b}, \emph{c} \\
+  reference checker, \emph{a}, \emph{b}, \emph{c}; \emph{d} also agreed but is not independent \\
 2b & Item 2: the 15-round terms, each odd $m\le21$ (resp.\ $25$) &
   checked in geolog &
   one theorem for each $m$ &
-  November 2026 &
-  reference checker and at least one independent checker \\
+  6 November 2026 &
+  reference checker and at least one independent checker; for the
+  loading-and-setup net at $m=23,25$, \emph{a} accepted and \emph{b},
+  \emph{c} abstained \\
 2c & Item 2: bounds on relaxed problems where the first term dominates &
   checked by a trusted program &
   LRAT certificates of unsatisfiability checked by a CakeML-verified
@@ -84564,28 +84561,32 @@ Row & Result & Level & What was run & Kernel version & Accepted by \\
   round-4 draft & reference checker, \emph{a64} \\
 3c & Item 3: the match between minutes $10080$ and $20160$, with one
   extension to the next week boundary &
-  checked in geolog & one theorem &
+  checked in geolog & one proof packet, two checked conclusions &
   0.6 & reference checker, \emph{a64} (\emph{b}, \emph{c} abstained) \\
 3d & Item 3: given such a match, the $n$-week extension for every $n$ &
   checked in geolog & one theorem, with the match as its premise &
   round-4 draft & reference checker, \emph{a64} \\
-3e & Item 3: the unconditional $n$-week extension &
-  checked in geolog in two parts (rows 3c, 3d) &
-  modus ponens from rows 3c and 3d; the two proofs are on different
-  kernel versions, so this last step is not inside a checked proof &
+3e & Item 3: the $n$-week extension from minute $20160$ &
+  conditional; not checked as one combined proof &
+  given the match at minutes $10080$ and $20160$, for each $n$ a finite
+  extension reaches minute $20160+10080n$, with $51n$ Pa, $30n$ Pb and
+  $3n$ test outputs ($81n$ good lots). The concrete match has not
+  discharged the premise in a checked proof &
   0.6 and round-4 draft & --- \\
-4a & Item 4: the counted-boundary inequality &
-  checked in geolog & one theorem &
-  round-4 draft & reference checker, \emph{a64} \\
-4b & Item 4: the counting upper bounds under strict maintenance &
+4a & Item 4: the counted-boundary inequality and limiting interpretation &
+  inequality checked in geolog; limiting interpretation argued in prose &
+  one theorem for the finite-boundary inequality &
+  round-4 draft & reference checker, \emph{a64} (\emph{b}, \emph{c} abstained) \\
+4b & Item 4: the counting upper bounds under strict maintenance and three whole operator off-blocks per shift &
   checked by a trusted program; argued in prose &
   model-shape premises and exact counting-LP arithmetic by a program;
   run containment and the interval/counting lemmas in prose &
   --- & --- \\
 5a & Item 5: the open-supply abstraction inequality &
-  checked in geolog & one theorem; the map from plant runs to
-  abstraction runs is argued in prose &
-  round-4 draft & reference checker, \emph{a64}, \emph{b}, \emph{c} \\
+  checked in geolog & one theorem and four conditional inequalities on
+  the open-supply abstraction; the map from plant runs to abstraction runs
+  is argued in prose &
+  round-4 draft & reference checker, \emph{a}, \emph{b}, \emph{c} \\
 5b & Item 5: the one-policy lower bound with failures &
   checked by a trusted program; argued in prose &
   component schedules by a program; summation and expectations in prose &
@@ -84599,8 +84600,8 @@ Row & Result & Level & What was run & Kernel version & Accepted by \\
 \end{table}
 \end{landscape}
 
-The correspondence between Kempf's source table and the encoding used in
-items~3--5 is derived by the encoder program and is not checked.
+The correspondence between Kempf's source table and the finite-week encoding
+used in item~3 is derived by the encoder program and is not checked.
  \chapter{The Lean Cone}
 \label{app:lean-cone}
 
