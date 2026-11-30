@@ -81967,13 +81967,17 @@ Section~\ref{sec:minifab-line} concerns the earlier simplified net.
 The models below restore features of Kempf's specification in stages.
 We report what was established by 2026-11-28. A \emph{good lot} is a
 finished lot of product Pa or Pb; test outputs are not counted. In these
-models one round represents one minute. For an individual theorem,
-``checked by two checkers'' means that the reference checker and one
-independently written checker accepted its proof with byte-identical
-output; ``checked by four checkers'' means that the reference checker
-and three independently written checkers did so. For the unbatched
-result in item~1, the reference checker and at least one independent
-checker accepted each link separately.
+models one round represents one minute. Each result, or each part of a
+result, is reported at one of three levels of assurance. \emph{Checked
+in geolog} means that the statement is a theorem of the geolog-lambda
+kernel and that its proof was accepted by the kernel's reference
+checker and by at least one independently written checker.
+\emph{Checked by a trusted program} means that a program outside the
+kernel, which has to be trusted, verified it. \emph{Argued in prose}
+means that the step is a mathematical argument written out here and not
+machine-checked. Which checker builds accepted each proof, and on which
+version of the kernel, is recorded in the notes and in
+Table~\ref{tab:minifab-assurance} in appendix~\ref{app:minifab-assurance}.
 
 \paragraph{1. The earliest possible step-5 target, for every $N$, on a
 parallel-tick net.}\label{par:minifab-kempf-everyN}
@@ -81993,14 +81997,17 @@ $L^\ast(N)$ for every $N$. The target is already met at round zero when
 $N=0$. Thus one controller attains the earliest possible step-5 target
 at every $N$ at once.
 
-\emph{Assurance:} The argument composes 38 proof links. The reference
-checker and at least one independent checker accepted each link, and a
-separate check found that their shared definitions agree. The conclusion
-is assembled from the recorded acceptances; equivalence to one inlined
-proof was not checked. For the pointwise comparison of admissible
-policies by this step-5 objective, a policy is non-dominated exactly
-when it meets every $L^\ast(N)$. The order argument is in prose, not
-yet a single Semantic Universe judgment.
+\emph{Assurance:} The argument composes 38 proof links, each checked
+in geolog, and a trusted program found that their shared definitions
+agree.\footnote{Row~1 of Table~\ref{tab:minifab-assurance}. Every link was accepted by the
+reference checker, and each by at least one independently written
+checker; all 38 links ran on the version of the kernel current on
+6--9 November 2026.} The conclusion is assembled from the recorded
+acceptances; equivalence to one inlined proof was not checked. For the
+pointwise comparison of admissible policies by this step-5 objective, a
+policy is non-dominated exactly when it meets every $L^\ast(N)$. That
+order argument is argued in prose; it is not yet a single Semantic
+Universe judgment.
 
 \paragraph{2. Lower bounds for every batch count; exact times for
 finitely many counts.}\label{par:minifab-kempf-batched}
@@ -82039,21 +82046,23 @@ intervening steps by every proposed step-5 start.
 
 \emph{Assurance:} The $80N$ and $100N$ lower bounds are one theorem
 each, for every $m$, on a relaxation: a model with constraints removed
-that keeps only the two diffusion machines. Each was checked by four
-checkers on the 6 November 2026 version of the geolog-lambda kernel.
-The extra 15 rounds at each odd $m$ up to $21$ (respectively $25$) is a
-separate theorem for each such $m$, checked by at least two checkers;
-the last cases use relaxations retaining delay or lithography
-information. Where the first term of the maximum is larger
-($m\le7$, respectively $m\le9$), the lower bound rests on solver
-results for relaxed problems. For the batch-only net, a CakeML-verified
-checker accepted LRAT certificates of unsatisfiability; for the
-loading-and-setup net, the lower bounds on the relaxed problems rest on
-LRAT certificates and on Z3.
-The argument that a run of either net reaching its target gives a run of
-the relevant relaxation reaching the corresponding target in the same
-round is in prose. Trusted Rust replay checks a matching schedule for
-each $1\le m\le39$ on each net.
+that keeps only the two diffusion machines. Each is checked in
+geolog.\footnote{Row~2a of Table~\ref{tab:minifab-assurance}: the reference checker and three
+independently written checkers accepted each, on the 6 November 2026
+version of the kernel.} The extra 15 rounds at each odd $m$ up to $21$
+(respectively $25$) is a separate theorem for each such $m$, each
+checked in geolog;\footnote{Row~2b of Table~\ref{tab:minifab-assurance}.} the last cases use
+relaxations retaining delay or lithography information. Where the first
+term of the maximum is larger ($m\le7$, respectively $m\le9$), the
+lower bound on each relaxed problem is checked by a trusted program:
+for the batch-only net, a CakeML-verified checker accepted LRAT
+certificates of unsatisfiability; for the loading-and-setup net, the
+bounds rest on LRAT certificates and on the Z3 solver.\footnote{Row~2c
+of Table~\ref{tab:minifab-assurance}.} The argument that a run of either net reaching its
+target gives a run of the relevant relaxation reaching the
+corresponding target in the same round is argued in prose. A matching
+schedule for each $1\le m\le39$ on each net is checked by a trusted
+program, a schedule replay written in Rust.
 
 \paragraph{3. A full week on the capped model, with the run's own
 calendar inside the theorem.}
@@ -82074,23 +82083,39 @@ qualifying lithography maintenance in each required window, with the
 encoded spacing. The start-to-start maintenance spacing rule and the
 10-minute release window are encoding choices.
 
+For the second run, all timer data and all ordinary non-sink
+coordinates agree at minutes $10080$ and $20160$: the clock advances by
+$10080$, and the Pa, Pb and test outputs increase by $51$, $30$ and
+$3$. That run therefore extends. For every natural number $n$, the run
+continues from minute $20160$ to minute $20160 + 10080\,n$, ending at a
+week boundary, and over those $n$ weeks its Pa, Pb and test outputs
+increase by exactly $51n$, $30n$ and $3n$: exactly $81n$ good lots.
+Whether these extended weeks are calendar-legal --- whether they keep
+the maintenance windows, operator breaks and release schedule that a
+run permitted by Kempf's specification must follow --- is open. An
+infinite periodic run and a long-run rate do not follow either, since
+each $n$ has its own extension.
+
 \emph{Assurance:} Each finite run-and-calendar statement is a single
-theorem accepted by the reference checker and an independently written
-checker on the round-4 draft of the geolog-lambda kernel.
-Correspondence between the encoding and Kempf's source table is
-encoder-derived. Neither theorem proves that the week can be iterated
-with the required calendar phase and cross-boundary history; neither
-proves a long-run rate. For the second run, all timer data and
-all ordinary non-sink coordinates agree at minutes $10080$ and $20160$;
-the clock advances by $10080$, and the Pa, Pb and test outputs increase
-by $51$, $30$ and $3$. Two checkers accepted that concrete match and one
-finite extension to the next cut on version~0.6 of the kernel.
-On the round-4 draft, two checkers accepted a conditional theorem: given
-the match, for every natural $n$ there is a finite extension with the
-stated $n$-week increases in time and outputs. The concrete match has not
-been applied to that theorem on the same kernel. Calendar legality has
-not been established for the extended weeks. Unconditional $n$-fold
-repetition, an infinite periodic run and a long-run rate do not follow.
+theorem checked in geolog.\footnote{Rows~3a and~3b of
+Table~\ref{tab:minifab-assurance}: the reference checker and one independently written
+checker accepted each, on the round-4 draft of the kernel.}
+Correspondence between the encoding and Kempf's source table is derived
+by the encoder program and is not checked. The $n$-week extension
+follows by one application of modus ponens from two theorems, each
+checked in geolog: the match between minutes $10080$ and $20160$, and a
+theorem that, given such a match, the run extends for every $n$ with the
+stated increases in time and outputs.\footnote{Rows~3c and~3d of
+Table~\ref{tab:minifab-assurance}. The two theorems were checked on different versions of
+the kernel: the match, together with one finite extension to the next
+week boundary, on version~0.6, and the conditional $n$-week theorem on
+the round-4 draft; in each case the reference checker and one
+independently written checker accepted the proof. The statement of the
+match is the premise of the $n$-week theorem, but the final modus ponens
+step is not itself contained in a checked proof, because no single
+proof yet cites both theorems on one kernel version.} Neither
+calendar theorem proves that the week can be iterated with the required
+calendar phase and cross-boundary history.
 
 \paragraph{4. Upper bounds and their hypotheses.}
 For every run of the capped, failure-free encoding used for this bound,
@@ -82109,8 +82134,8 @@ per week. Without the busy-time maintenance premise, the reported
 limiting upper bound is $648/7$ (about $92.57$) per week, still under
 the counted-boundary mix condition.
 
-\emph{Assurance:} Two checkers accepted the finite-boundary result on
-the round-4 draft of the geolog-lambda kernel. The rate interpretation
+\emph{Assurance:} The finite-boundary result is checked in
+geolog.\footnote{Row~4a of Table~\ref{tab:minifab-assurance}.} The rate interpretation
 is a mathematical consequence under the stated limiting conditions;
 the maintenance premise is not derived from the calendar. With bounded
 $B$, it asks for maintenance starts to keep pace at one 30-minute
@@ -82129,9 +82154,10 @@ lithography maintenance and three whole 60-minute off-blocks for the
 second operator per shift. Under those hypotheses its upper bounds are
 $105/11824$ good lots per minute for free mix and $405/47296$ at
 Kempf's mix, equivalent to about $89.51$ and $86.32$ good lots per
-week. A program checks the model-shape premises and exact counting-LP
-arithmetic; containment of all such runs and the interval/counting
-lemmas are prose arguments.
+week. The model-shape premises and the exact counting-LP arithmetic
+are checked by a trusted program; containment of all such runs and the
+interval/counting lemmas are argued in prose.\footnote{Row~4b of
+Table~\ref{tab:minifab-assurance}.}
 
 \paragraph{5. Failures.}
 Kempf's implanters fail at random. Two partial results are established.
@@ -82145,13 +82171,15 @@ finished, whatever was released or scrapped,
 \]
 where $t$ counts finished test lots and $c$ counts rounds in which no
 lot-processing step advances on the lithography tool, including held
-countdowns and maintenance. This is a single theorem checked on the
-round-4 draft of the geolog-lambda kernel, about a nondeterministic
-abstraction; it is not yet a proof-checked throughput bound on the
-stochastic plant. That every run of the plant maps to a suitable run of
-the abstraction is argued in prose. The checkers also verified stronger
-inequalities under additional assumptions on these same boundaries; we
-have not established those assumptions for the plant.
+countdowns and maintenance. This is a single theorem, checked in
+geolog,\footnote{Row~5a of Table~\ref{tab:minifab-assurance}: the reference checker and three
+independently written checkers accepted it, on the round-4 draft of the
+kernel.} about a nondeterministic abstraction; it is not yet a checked
+throughput bound on the stochastic plant. That every run of the plant
+maps to a suitable run of the abstraction is argued in prose. Stronger
+inequalities under additional assumptions on these same boundaries are
+also checked in geolog; we have not established those assumptions for
+the plant.
 
 Second, take free mix and an empty fab, with a one-minute-grid failure
 law. Each implanter has a calendar-age threshold drawn between $1440$
@@ -82164,12 +82192,13 @@ by minute $T$, for every nonnegative integer $T$ and every failure
 sequence supported by this law. Hence the optimal long-run expected
 rate is at least $5/4$ good lots per day. A separate all-policy upper
 bound on that long-run expected rate is $12.80$ good lots per day,
-rounded, under the stricter maintenance reading. A trusted program
-checks the component schedules for the one-policy lower bound; summing
-their contributions and taking expectations is a prose argument. For
-the upper bound, trusted arithmetic checks are combined with a prose
-argument covering every plant run. Neither is an end-to-end
-proof-checker result. For the accumulated-running-time failure clock,
+rounded, under the stricter maintenance reading. For the one-policy
+lower bound, the component schedules are checked by a trusted program;
+summing their contributions and taking expectations is argued in
+prose.\footnote{Row~5b of Table~\ref{tab:minifab-assurance}.} For the upper bound, arithmetic
+checked by a trusted program is combined with an argument in prose
+covering every plant run.\footnote{Row~5c of Table~\ref{tab:minifab-assurance}.} Neither
+bound is checked in geolog end to end. For the accumulated-running-time failure clock,
 no positive throughput lower bound is certified here.
 
 \paragraph{Good lots produced in one checked finite week after warm-up.}
@@ -84469,7 +84498,110 @@ reader's habits.
 
 \appendix
 \part{Appendices}
-\chapter{The Lean Cone}
+\chapter{Assurance of the Mini-Fab results}
+\label{app:minifab-assurance}
+
+Section~\ref{sec:minifab-kempf} states each Mini-Fab result at one of three
+levels: checked in geolog, checked by a trusted program, or argued in prose.
+This appendix records, for each result or part of a result, what was run,
+on which version of the geolog-lambda kernel, and which checkers accepted it.
+The reference checker is the kernel's reference implementation; \emph{a},
+\emph{b} and \emph{c} are independently written checkers, and \emph{a64} is
+checker~\emph{a} compiled for 64-bit memory, used when a proof is too large
+for~\emph{a}. A checker that \emph{abstains} returns no verdict, for example
+because the proof exceeds its capacity; it neither accepts nor refuses.
+For every geolog row, the accepting checkers produced byte-identical output,
+and must-refuse controls (the same proof with one premise omitted, or with a
+conclusion changed to a false one) were refused. The receipts, replay
+scripts and controls are kept with the geolog-lambda development.
+
+\begin{landscape}
+\begin{table}
+\centering
+\footnotesize
+\caption{Assurance of the Mini-Fab results. Item numbers refer to
+section~\ref{sec:minifab-kempf}.}
+\label{tab:minifab-assurance}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l p{4.6cm} p{2.6cm} p{5.2cm} p{2.4cm} p{4.0cm}@{}}
+\toprule
+Row & Result & Level & What was run & Kernel version & Accepted by \\
+\midrule
+1 & Item 1: earliest step-5 target for every $N$ &
+  checked in geolog; definition agreement by a trusted program &
+  38 proof links, each run by the reference checker and by independent
+  checkers; a separate check that the links' shared definitions agree;
+  the conclusion assembled from the recorded acceptances (equivalence to
+  one inlined proof not checked) &
+  current on 6--9 November 2026 &
+  reference checker on all 38 links; at least one of \emph{a}, \emph{b},
+  \emph{c} on 37 links and \emph{a64} on the remaining one \\
+2a & Item 2: the $80N$ and $100N$ lower bounds, every $m$ &
+  checked in geolog &
+  one theorem for each net, on its two-diffusion-machine relaxation &
+  6 November 2026 &
+  reference checker, \emph{a}, \emph{b}, \emph{c} \\
+2b & Item 2: the 15-round terms, each odd $m\le21$ (resp.\ $25$) &
+  checked in geolog &
+  one theorem for each $m$ &
+  November 2026 &
+  reference checker and at least one independent checker \\
+2c & Item 2: bounds on relaxed problems where the first term dominates &
+  checked by a trusted program &
+  LRAT certificates of unsatisfiability checked by a CakeML-verified
+  checker (batch-only net); LRAT certificates and the Z3 solver
+  (loading-and-setup net) &
+  --- & --- \\
+2d & Item 2: from the nets to their relaxations & argued in prose & --- & --- & --- \\
+2e & Item 2: matching schedules, $1\le m\le39$ &
+  checked by a trusted program & schedule replay written in Rust, on both nets &
+  --- & --- \\
+3a & Item 3: the all-Pa week ($87$ good lots) with its calendar &
+  checked in geolog & one theorem &
+  round-4 draft & reference checker, \emph{a64} (\emph{b}, \emph{c} abstained) \\
+3b & Item 3: the week at Kempf's mix ($81$ good lots) with its calendar &
+  checked in geolog & one theorem &
+  round-4 draft & reference checker, \emph{a64} \\
+3c & Item 3: the match between minutes $10080$ and $20160$, with one
+  extension to the next week boundary &
+  checked in geolog & one theorem &
+  0.6 & reference checker, \emph{a64} (\emph{b}, \emph{c} abstained) \\
+3d & Item 3: given such a match, the $n$-week extension for every $n$ &
+  checked in geolog & one theorem, with the match as its premise &
+  round-4 draft & reference checker, \emph{a64} \\
+3e & Item 3: the unconditional $n$-week extension &
+  checked in geolog in two parts (rows 3c, 3d) &
+  modus ponens from rows 3c and 3d; the two proofs are on different
+  kernel versions, so this last step is not inside a checked proof &
+  0.6 and round-4 draft & --- \\
+4a & Item 4: the counted-boundary inequality &
+  checked in geolog & one theorem &
+  round-4 draft & reference checker, \emph{a64} \\
+4b & Item 4: the counting upper bounds under strict maintenance &
+  checked by a trusted program; argued in prose &
+  model-shape premises and exact counting-LP arithmetic by a program;
+  run containment and the interval/counting lemmas in prose &
+  --- & --- \\
+5a & Item 5: the open-supply abstraction inequality &
+  checked in geolog & one theorem; the map from plant runs to
+  abstraction runs is argued in prose &
+  round-4 draft & reference checker, \emph{a64}, \emph{b}, \emph{c} \\
+5b & Item 5: the one-policy lower bound with failures &
+  checked by a trusted program; argued in prose &
+  component schedules by a program; summation and expectations in prose &
+  --- & --- \\
+5c & Item 5: the all-policy upper bound with failures &
+  checked by a trusted program; argued in prose &
+  arithmetic by a program; the argument covering every plant run in prose &
+  --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{landscape}
+
+The correspondence between Kempf's source table and the encoding used in
+items~3--5 is derived by the encoder program and is not checked.
+ \chapter{The Lean Cone}
 \label{app:lean-cone}
 
 
