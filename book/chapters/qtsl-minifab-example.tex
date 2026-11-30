@@ -2133,7 +2133,8 @@ lower bound on each relaxed problem is checked by a trusted program:
 for the batch-only net, a CakeML-verified checker accepted LRAT
 certificates of unsatisfiability; for the loading-and-setup net, the
 bounds rest on LRAT certificates and on the Z3 solver.\footnote{Row~2c
-of Table~\ref{tab:minifab-assurance}.} The transfer from each net to its relaxation is argued in prose. A matching
+of Table~\ref{tab:minifab-assurance}.} The transfer from each net to its relaxation, which preserves the round at
+which the corresponding target is reached, is argued in prose. A matching
 schedule for each $1\le m\le39$ on each net is checked by a trusted
 program, a schedule replay written in Rust.
 
@@ -2163,13 +2164,16 @@ $3$. The match and one finite extension from the second cut to minute
 $30240$ are checked in geolog. A second theorem, also checked in geolog,
 says that, given the match, for every natural number $n$ there is a
 finite extension from minute $20160$ to minute $20160 + 10080\,n$,
-with exactly $51n$ Pa, $30n$ Pb and $3n$ test outputs: $81n$ good lots.
-The two proofs use different kernel versions; the concrete match has not
-discharged the premise in a checked proof. Whether these extended weeks
+over which its Pa, Pb and test outputs increase by exactly $51n$, $30n$
+and $3n$: $81n$ good lots. The match and one-extension packet was checked
+on kernel version~0.6; the conditional $n$-week theorem was checked on the
+round-4 draft. The concrete match has not discharged the premise in a
+checked proof. Whether these extended weeks
 are calendar-legal --- whether they keep the maintenance windows,
 operator breaks and release schedule that a run permitted by Kempf's
-specification must follow --- is open. No infinite periodic run or
-long-run rate is established.
+specification must follow --- is open. The conditional theorem does not
+establish an infinite periodic run or long-run rate: it supplies a finite
+extension for each $n$, not one infinite run.
 
 \emph{Assurance:} Each finite run-and-calendar statement is a single
 theorem checked in geolog.\footnote{Rows~3a and~3b of
@@ -2177,7 +2181,7 @@ Table~\ref{tab:minifab-assurance}: the reference checker and one independently w
 checker accepted each, on the round-4 draft of the kernel.}
 Correspondence between the encoding and Kempf's source table is derived
 by the encoder program and is not checked. The match and its one-week extension, and the conditional $n$-week
-statement, are checked separately.\footnote{Rows~3c--3e of
+statement, are checked separately.\footnote{Rows~3c--3d of
 Table~\ref{tab:minifab-assurance}. The match and one finite extension
 were checked on version~0.6 of the kernel; the conditional $n$-week
 theorem was checked on the round-4 draft. In each case the reference
@@ -2204,9 +2208,11 @@ limiting upper bound is $648/7$ (about $92.57$) per week, still under
 the counted-boundary mix condition.
 
 \emph{Assurance:} The finite-boundary result is checked in
-geolog.\footnote{Row~4a of Table~\ref{tab:minifab-assurance}.} The rate interpretation
+geolog.\footnote{Row~4a of Table~\ref{tab:minifab-assurance}.} The limiting interpretation
 is argued in prose under the stated limiting conditions;
-the maintenance premise is not derived from the calendar. With bounded
+the maintenance premise is not derived from the calendar. Whether runs
+have a sequence of counted boundaries satisfying the mix and the
+maintenance premise with bounded $B$ (or $B=o(r)$) remains open. With bounded
 $B$, it asks for maintenance starts to keep pace at one 30-minute
 maintenance per 720 minutes of lithography busy time, the rate
 associated with the stricter maintenance-window reading. Under the other
@@ -2238,7 +2244,7 @@ finished, whatever was released or scrapped,
 \[
   105\,N + 105\,t + c \;\le\; r ,
 \]
-where $t$ counts finished test lots and $c$ counts rounds in which no
+where $t$ counts test outputs and $c$ counts rounds in which no
 lot-processing step advances on the lithography tool, including held
 countdowns and maintenance. This is a single theorem, checked in
 geolog,\footnote{Row~5a of Table~\ref{tab:minifab-assurance}: the reference checker and three
