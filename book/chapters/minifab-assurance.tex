@@ -8,7 +8,11 @@
 Section~\ref{sec:minifab-kempf} states each Mini-Fab result at one of three
 levels: checked in geolog, checked by a trusted program, or argued in prose.
 This appendix records, for each result or part of a result, what was run,
-on which version of the geolog-lambda kernel, and which checkers accepted it.
+on which version of the geolog-lambda kernel (or on geolog~26.12), and
+which checkers accepted it. For geolog~26.12 rows the description length
+is given: the bytes of checker input the proof itself adds, raw and
+zstandard-compressed, and an upper bound on the bytes it cites (the
+whole store it reads).
 The reference checker is the kernel's reference implementation; \emph{a},
 \emph{b} and \emph{c} are independently written checkers, and \emph{a64} is
 checker~\emph{a} compiled for 64-bit memory, used when a proof is too large
@@ -32,7 +36,16 @@ section~\ref{sec:minifab-kempf}.}
 \toprule
 Row & Result & Level & What was run & Kernel version & Accepted by \\
 \midrule
-1 & Item 1: earliest step-5 target for every $N$ &
+1a & Item 1: floors, attaining runs, caps and progress, every $N$ &
+  checked in geolog~26.12; one step argued in prose &
+  one System/Spec map (map 204: floors, attainment, caps) extended by
+  map 209 (progress and completion over every run); own input
+  $1.91$\,MB raw ($0.53$\,MB compressed) for map 204 and $0.43$\,MB
+  ($0.09$\,MB) more for map 209; cited inputs at most $24.5$\,MB
+  ($2.6$\,MB); map 209 took $1189$\,s and $1.1$\,GiB on the interpreter &
+  geolog~26.12 &
+  reference checker, interpreted and compiled \\
+1b & Item 1: earlier derivation of the floors and attaining runs &
   each link checked in geolog; definition agreement by a trusted program &
   38 proof links, each run by the reference checker and by independent
   checkers; a separate check that the links' shared definitions agree;
@@ -105,6 +118,14 @@ Row & Result & Level & What was run & Kernel version & Accepted by \\
   checked by a trusted program; argued in prose &
   arithmetic by a program; the argument covering every plant run in prose &
   --- & --- \\
+6 & Item 6: $899\le T_3^\ast\le1164$ on the route with transport &
+  checked in geolog~26.12; correspondence to Kempf's text argued in prose &
+  the floor on a relaxation and a checked map from exact runs into it;
+  the run at $1164$ checked in a restriction and transferred by a checked
+  map; must-refuse controls include the false floor $1165$; compiled
+  gate $7.6$\,s, $0.22$\,GiB &
+  geolog~26.12 &
+  reference checker, interpreted and compiled \\
 \bottomrule
 \end{tabular}
 \end{table}
