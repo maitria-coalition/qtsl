@@ -82261,22 +82261,33 @@ lithography cell, and let $T_3^\ast$ be the
 least minute at which some run has all three lots at the outs
 warehouse. Then
 \[
-  899 \le T_3^\ast \le 1164 .
+  953 \le T_3^\ast \le 1155 .
 \]
-No run of the exact net delivers any lot before minute $899$:
-$845$~minutes of machine processing, loading and unloading, and $54$~minutes of transport for
-one lot. One run has all three lots at the outs warehouse by minute
-$1164$. This is not
-an optimality result: the gap is $265$~minutes.
+No run of the exact net delivers any lot before minute $953$, whatever
+the initial stock. Every delivered lot needs a step-5 diffusion batch,
+which loads exactly three lots that have all used the lithography tool
+at step~3. That tool works on one lot at a time, for $75$~minutes per
+lot (load, run and unload), and its first such start cannot be earlier
+than minute $367$. So the step-5 batch cannot start loading before
+minute $367 + 3\cdot 75 = 592$. From there it still needs $315$~minutes
+to load, process and unload, at least $6$~minutes to reach step~6,
+$30$~minutes for step~6 and $10$~minutes to reach the outs warehouse:
+$592 + 315 + 6 + 30 + 10 = 953$. One run has all three lots at the outs
+warehouse by minute $1155$. This is not an optimality result: the gap
+is $202$~minutes.
 
 \emph{Assurance:} Both bounds are checked in geolog~26.12. The floor
 is checked on a relaxation (the conditions on when an activity may
-start or wait dropped), and
-a checked map sends every exact run to a relaxation run with the same
-times and markings, so the floor holds on the exact net. The run at
-$1164$ minutes was found by an untrusted search, checked in a
-restriction of the net, and transferred to the exact net by a checked
-map.\footnote{Row~6 of Table~\ref{tab:minifab-assurance}.} The upper
+start or wait dropped). Two necessary start times enter one arrival
+induction there: a transporter bound (step-1 loading cannot start
+before minute $26$) and the lithography bound above, each proved by a
+weighted count of the marking and of the work still held by running
+activities. A checked map sends every exact run to a relaxation run
+with the same times and markings, so the floor holds on the exact net.
+An untrusted search found the $1155$-minute schedule; its run is
+checked in a restriction of the net and transferred by a checked map to
+the exact net, so it satisfies the exact start and wait
+conditions.\footnote{Row~6 of Table~\ref{tab:minifab-assurance}.} The upper
 bound uses the reading of ``immediately prior'' stated above.
 Correspondence from Kempf's text to this net is argued in prose.
 
@@ -84697,13 +84708,14 @@ Row & Result & Level & What was run & Kernel version & Accepted by \\
   checked by a trusted program; argued in prose &
   arithmetic by a program; the argument covering every plant run in prose &
   --- & --- \\
-6 & Item 6: $899\le T_3^\ast\le1164$ on the route with transport &
+6 & Item 6: $953\le T_3^\ast\le1155$ on the route with transport &
   checked in geolog~26.12; correspondence to Kempf's text argued in prose &
-  the floor on a relaxation and a checked map from exact runs into it;
-  the run at $1164$ checked in a restriction and transferred by a checked
-  map; the false floor $1165$ is refuted in the checker, and a request
-  to prove it is refused. Checker input $2.11$\,MB raw ($0.36$\,MB
-  compressed); compiled check $7.6$\,s, $0.22$\,GiB &
+  the floor on a relaxation, from two checked start cuts and a checked map
+  from exact runs into it; the run at $1155$ checked in a restriction and transferred by a checked map;
+  the false floor $1156$ is refuted in the checker, and a request to
+  prove it is refused. Each of the three checker inputs is about
+  $6.99$\,MB raw ($0.74$\,MB compressed); compiled gate (production,
+  checking and encoding) $12.4$\,s wall, $0.46$\,GiB peak RSS &
   geolog~26.12 &
   reference checker, compiled \\
 \bottomrule
