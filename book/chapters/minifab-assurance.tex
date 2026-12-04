@@ -5,10 +5,15 @@
 \chapter{Assurance of the Mini-Fab results}
 \label{app:minifab-assurance}
 
-Section~\ref{sec:minifab-kempf} states each Mini-Fab result at one of three
-levels: checked in geolog, checked by a trusted program, or argued in prose.
+Section~\ref{sec:minifab-kempf} states each Mini-Fab result at one of four
+levels: checked in geolog, checked in geolog~26.12, checked by a trusted
+program, or argued in prose.
 This appendix records, for each result or part of a result, what was run,
-on which version of the geolog-lambda kernel, and which checkers accepted it.
+on which version of the geolog-lambda kernel (or on geolog~26.12), and
+which checkers accepted it. For geolog~26.12 rows the description length
+is also given: the bytes of checker input the judgment adds, raw and
+Zstandard-compressed, and an upper bound on the bytes it cites (the
+whole store the check reads). MB is $10^6$ bytes; GiB is $2^{30}$ bytes.
 The reference checker is the kernel's reference implementation; \emph{a},
 \emph{b} and \emph{c} are independently written checkers, and \emph{a64} is
 checker~\emph{a} compiled for 64-bit memory, used when a proof is too large
@@ -32,7 +37,18 @@ section~\ref{sec:minifab-kempf}.}
 \toprule
 Row & Result & Level & What was run & Kernel version & Accepted by \\
 \midrule
-1 & Item 1: earliest step-5 target for every $N$ &
+1a & Item 1: floors, attaining runs, caps, and progress over every trace of at least $L^\ast(N)+10N+1$ steps, every $N$ &
+  checked in geolog~26.12; two short steps argued in prose &
+  one satisfaction judgment built in two stages: a first map for the
+  floors, attainment and caps, and a second map that re-checks those
+  clauses and adds progress and completion. The first stage adds
+  $1.35$\,MB raw ($0.36$\,MB compressed), plus a $0.56$\,MB ($0.17$\,MB)
+  omission control, and cites at most $24.5$\,MB ($2.6$\,MB); the
+  second adds $0.43$\,MB ($0.09$\,MB) and also cites the first. The
+  second stage's check took $1189$\,s and $1.1$\,GiB on the interpreter &
+  geolog~26.12 &
+  reference checker; the second stage both interpreted and compiled \\
+1b & Item 1: earlier derivation of the floors and attaining runs &
   each link checked in geolog; definition agreement by a trusted program &
   38 proof links, each run by the reference checker and by independent
   checkers; a separate check that the links' shared definitions agree;
@@ -105,6 +121,15 @@ Row & Result & Level & What was run & Kernel version & Accepted by \\
   checked by a trusted program; argued in prose &
   arithmetic by a program; the argument covering every plant run in prose &
   --- & --- \\
+6 & Item 6: $899\le T_3^\ast\le1164$ on the route with transport &
+  checked in geolog~26.12; correspondence to Kempf's text argued in prose &
+  the floor on a relaxation and a checked map from exact runs into it;
+  the run at $1164$ checked in a restriction and transferred by a checked
+  map; the false floor $1165$ is refuted in the checker, and a request
+  to prove it is refused. Checker input $2.11$\,MB raw ($0.36$\,MB
+  compressed); compiled check $7.6$\,s, $0.22$\,GiB &
+  geolog~26.12 &
+  reference checker, compiled \\
 \bottomrule
 \end{tabular}
 \end{table}

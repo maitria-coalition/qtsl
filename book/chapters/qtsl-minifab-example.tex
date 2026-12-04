@@ -2040,22 +2040,25 @@ milliseconds.
 
 Section~\ref{sec:minifab-line} concerns the earlier simplified net.
 The models below restore features of Kempf's specification in stages.
-We report what was established by 2026-11-28. A \emph{good lot} is a
+We report what was established by 2026-12-03. A \emph{good lot} is a
 finished lot of product Pa or Pb; test outputs are not counted. In these
 models one round represents one minute. Each result, or each part of a
-result, is reported at one of three levels of assurance. \emph{Checked
+result, is reported at one of four levels of assurance. \emph{Checked
 in geolog} means that the statement is a theorem of the geolog-lambda
 kernel and that its proof was accepted by the kernel's reference
 checker and by at least one independently written checker.
 \emph{Checked by a trusted program} means that a program outside the
 kernel, which has to be trusted, verified it. \emph{Argued in prose}
 means that the step is a mathematical argument written out here and not
-machine-checked. Which checker builds accepted each proof, and on which
+machine-checked. Item~1 is also checked, and item~6 is checked only,
+in geolog~26.12, a later kernel: \emph{checked in geolog~26.12} means
+that the geolog~26.12 reference checker accepted the proof; no
+independently written checker has accepted these proofs yet. Which checker builds accepted each proof, and on which
 version of the kernel, is recorded in the notes and in
 Table~\ref{tab:minifab-assurance} in appendix~\ref{app:minifab-assurance}.
 
-\paragraph{1. The earliest possible step-5 target, for every $N$, on a
-parallel-tick net.}\label{par:minifab-kempf-everyN}
+\paragraph{1. On a simplified net: the earliest possible step-5 target
+for every $N$, and one controller that attains it.}\label{par:minifab-kempf-everyN}
 This parallel-tick net allows machines at the same station to work in
 parallel. It is unbatched, has unbounded buffers, and does not model
 loading, unloading or operators. Start with $N$ lots waiting at the
@@ -2064,25 +2067,55 @@ $0$ at $N = 0$; $615$, $670$ and $870$ at $N = 1, 2, 3$;
 $240N + 15$ for odd $N$ from $5$ to $19$; and $240N$ for every other
 $N$.
 
-For every initial lot count $N$, any run of the open net that reaches
-the step-5 target $f_4=N$ at a slot-0 boundary does so at round
-$L^\ast(N)$ or later. The net is \emph{open}: its policy may wait,
-and may also read $N$. One controller reaches that target at round
-$L^\ast(N)$ for every $N$. The target is already met at round zero when
-$N=0$. Thus one controller attains the earliest possible step-5 target
-at every $N$ at once.
+For every initial lot count $N$, no run of the open net that starts
+with exactly $N$ lots at the first step, idle machines and no running
+services at minute zero has $N$ step-5 completions before minute
+$L^\ast(N)$. The net is \emph{open}: its policy may wait, and may also
+read $N$. One controller reaches $N$ step-5 completions at minute
+$L^\ast(N)$ for every $N$. For even $N$ and for $N\le19$ it follows
+the first-buffer-first-served rule (FBFS), serving the earliest step
+that has a waiting lot; for odd $N\ge21$ it uses instead a second rule,
+the split rule, chosen at the start from $N$. Moreover, every
+\emph{settled} state (no finish is due) that this controller
+reaches at or after minute $L^\ast(N)$ has all $N$ completions, and
+every run of the controller with at least $L^\ast(N)+10N+1$ steps
+(each start, finish or positive wait counts as one step, whatever its
+duration) passes, on that run itself, through a settled state at or
+after minute $L^\ast(N)$ at which a wait starts, with all $N$
+completions. This does not say that every run of the controller has
+all $N$ completions by minute $L^\ast(N)$ itself. The target is already met at minute zero when $N=0$.
 
-\emph{Assurance:} The argument composes 38 proof links, each checked
-in geolog, and a trusted program found that their shared definitions
-agree.\footnote{Row~1 of Table~\ref{tab:minifab-assurance}. Every link was accepted by the
-reference checker, and each by at least one independently written
-checker; all 38 links ran on the version of the kernel current on
-6--9 November 2026.} The conclusion is assembled from the recorded
-acceptances; equivalence to one inlined proof was not checked. For the
-pointwise comparison of admissible policies by this step-5 objective, a
-policy is non-dominated exactly when it meets every $L^\ast(N)$. The
-policy characterization is argued in prose; it is not yet a single Semantic
-Universe judgment.
+Score a policy at $N$ by the earliest minute at which one of its runs
+has $N$ step-5 completions, or $+\infty$ if none does (a policy that
+leaves choices open is scored by its best run). No policy, even
+one that reads $N$, scores below $L^\ast(N)$, and this one controller
+scores exactly $L^\ast(N)$ at every $N$ at once. So under pointwise
+dominance (no later at any $N$ and earlier at some $N$) it is
+non-dominated, and a policy is non-dominated exactly when it scores
+$L^\ast(N)$ at every $N$.
+This net is a simplification of Kempf's specification, not the
+specification itself; items~2--6 restore its features in stages.
+
+\emph{Assurance:} The floors, the controller's attaining runs, its
+caps and its progress over every finite trace of the controller with
+at least $L^\ast(N)+10N+1$ steps are clauses of one judgment checked in
+geolog~26.12: a Spec (the floors, the attainment, the caps and the
+progress clause) interpreted, by a map, in a System (the open net
+together with the controller's reachable states).\footnote{Row~1a of
+Table~\ref{tab:minifab-assurance}.} Two short steps are argued in prose:
+the non-domination consequence drawn in the previous paragraph, and
+reading a finite run, or the needed finite prefix of an
+infinite run, as one of the checker's traces, by appending each actual
+step to the walk on the branch the controller selects at the start. The
+parameters that define the split rule's caps are regenerated from the
+net by an untrusted program; its output is byte-identical to the
+inputs used in the check, so that acceptance covers it. The program
+itself is not checked. Separately, an earlier derivation of the floors and
+the attaining runs, on the version of the kernel current on
+6--9 November 2026, composes 38 proof links, each checked in geolog;
+a trusted program found that their shared definitions agree, and the
+composition was assembled from the recorded acceptances rather than
+checked as one proof.\footnote{Row~1b of Table~\ref{tab:minifab-assurance}.}
 
 \paragraph{2. Lower bounds for every batch count; exact times for
 finitely many counts.}\label{par:minifab-kempf-batched}
@@ -2276,6 +2309,52 @@ covering every plant run.\footnote{Row~5c of Table~\ref{tab:minifab-assurance}.}
 bound is checked in geolog end to end. For the accumulated-running-time failure clock,
 no positive throughput lower bound is certified here.
 
+\paragraph{6. A failure-free route with bounded buffers and transport:
+bounds for three lots.}\label{par:minifab-kempf-transport}
+This net (called \emph{exact} below, to distinguish it from the
+relaxation used for its floor) follows Kempf's route through his six steps with his run
+times. Diffusion steps~1 and~5 load exactly three lots of the same step at
+once; partial and mixed batches are excluded. Each
+machine is loaded and unloaded by an eligible operator, who must be
+present at its cell (travel between adjacent cells takes one minute)
+and is held for the whole transaction. The lithography tool (machine E, which runs steps~3 and~6) needs a
+separate $10$-minute setup before a change of step, except before its
+first use; we read Kempf's
+``immediately prior'' as ``before the next use of the lithography
+tool'', not as a zero time gap. Cell buffers are
+shared and bounded ($18$ lots at the diffusion cell, $12$ at each of the
+other two); a machine cannot start
+loading while the next cell's receiving buffer is full, and unloading
+blocks when its own cell has too few free slots. One transporter
+carries one lot at a time along the line, four minutes per hop and one
+minute for each pickup or delivery. Breaks, shifts, the technician,
+maintenance, failures, test lots and product mix are left out. Times are
+integer minutes. Start with three lots at the starts warehouse, the
+rest of the plant empty, the transporter at the starts warehouse, the
+first production operator at the diffusion cell and the second at the
+lithography cell, and let $T_3^\ast$ be the
+least minute at which some run has all three lots at the outs
+warehouse. Then
+\[
+  899 \le T_3^\ast \le 1164 .
+\]
+No run of the exact net delivers any lot before minute $899$:
+$845$~minutes of machine processing, loading and unloading, and $54$~minutes of transport for
+one lot. One run has all three lots at the outs warehouse by minute
+$1164$. This is not
+an optimality result: the gap is $265$~minutes.
+
+\emph{Assurance:} Both bounds are checked in geolog~26.12. The floor
+is checked on a relaxation (the conditions on when an activity may
+start or wait dropped), and
+a checked map sends every exact run to a relaxation run with the same
+times and markings, so the floor holds on the exact net. The run at
+$1164$ minutes was found by an untrusted search, checked in a
+restriction of the net, and transferred to the exact net by a checked
+map.\footnote{Row~6 of Table~\ref{tab:minifab-assurance}.} The upper
+bound uses the reading of ``immediately prior'' stated above.
+Correspondence from Kempf's text to this net is argued in prose.
+
 \paragraph{Good lots produced in one checked finite week after warm-up.}
 \begin{itemize}
 \item $87$ good lots, all Pa, in the free-mix model.
@@ -2313,8 +2392,9 @@ good-lot throughput of the stochastic plant with failures; a schedule
 attaining the lower bound for each positive batch count on either net;
 indefinite calendar-valid repetition of the two measured weeks; a checked
 long-run-rate judgment; checked correspondence from Kempf's table to the
-encoding; and a single Semantic Universe judgment of non-domination for
-the item-1 controller.
+encoding; an optimal schedule, or a matching bound, for the item-6
+route with transport; and a Semantic Universe denotation of the
+item-1 judgment.
 
 \section{The construction in TypeScript}
 \label{sec:minifab-ts}
