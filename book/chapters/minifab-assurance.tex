@@ -39,7 +39,8 @@ Row & Result & Level & What was run & Kernel version & Accepted by \\
 \midrule
 1a & Item 1: floors, attaining runs, caps, and progress over every trace of at least $L^\ast(N)+10N+1$ steps, every $N$ &
   checked in geolog~26.12; two short steps argued in prose &
-  one satisfaction judgment built in two stages: a first map for the
+  one geolog theory map (not yet a Semantic Universe
+  satisfaction judgment), built in two stages: a first map for the
   floors, attainment and caps, and a second map that re-checks those
   clauses and adds progress and completion. The first stage adds
   $1.35$\,MB raw ($0.36$\,MB compressed), plus a $0.56$\,MB ($0.17$\,MB)
@@ -129,6 +130,16 @@ Row & Result & Level & What was run & Kernel version & Accepted by \\
   prove it is refused. Each of the three checker inputs is about
   $6.99$\,MB raw ($0.74$\,MB compressed); compiled gate (production,
   checking and encoding) $12.4$\,s wall, $0.46$\,GiB peak RSS &
+  geolog~26.12 &
+  reference checker, compiled \\
+6b & Item 6: throughput ceiling $105\,n\le t$ and a repeating schedule of $15$ lots per $1937$ minutes, with releases &
+  checked in geolog~26.12; limit and ratio argued in prose &
+  ceiling: a weighted count on a relaxation and a checked map from exact runs,
+  input $0.98$\,MB raw ($0.11$\,MB compressed), compiled run $9.2$\,s wall,
+  $0.18$\,GiB peak RSS; schedule: a general repetition theorem plus the
+  concrete prefix and period replayed on the exact net, input $8.94$\,MB
+  raw ($2.06$\,MB compressed), compiled run $27.6$\,s wall, $0.57$\,GiB
+  peak RSS; the claim that every pair of matching segment endpoints differs by exactly $16$ output lots is refuted in the checker &
   geolog~26.12 &
   reference checker, compiled \\
 \bottomrule
