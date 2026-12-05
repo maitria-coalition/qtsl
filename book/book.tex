@@ -81965,7 +81965,7 @@ milliseconds.
 
 Section~\ref{sec:minifab-line} concerns the earlier simplified net.
 The models below restore features of Kempf's specification in stages.
-We report what was established by 2026-12-03. A \emph{good lot} is a
+We report results as published on 4 December 2026. A \emph{good lot} is a
 finished lot of product Pa or Pb; test outputs are not counted. In these
 models one round represents one minute. Each result, or each part of a
 result, is reported at one of four levels of assurance. \emph{Checked
@@ -82023,10 +82023,19 @@ specification itself; items~2--6 restore its features in stages.
 
 \emph{Assurance:} The floors, the controller's attaining runs, its
 caps and its progress over every finite trace of the controller with
-at least $L^\ast(N)+10N+1$ steps are clauses of one judgment checked in
-geolog~26.12: a Spec (the floors, the attainment, the caps and the
-progress clause) interpreted, by a map, in a System (the open net
-together with the controller's reachable states).\footnote{Row~1a of
+at least $L^\ast(N)+10N+1$ steps are clauses of one theory map checked in
+geolog~26.12: it interprets a theory stating the floors, the attainment,
+the caps and the progress clause in a theory of the open net together
+with the controller's reachable states. This map is not yet a
+Semantic Universe judgment $\mathrm{System}\models\mathrm{Spec}$. In
+that judgment the controller would be a System of its own, composed
+with the net over a wiring of their shared interface; the composite's
+meaning would be a set of laws over records, and satisfaction would say
+that this set is one the Spec admits: inside the Spec's safety bound, and
+not inside any of the regions the Spec excludes. Restating item~1 in that form
+at a fixed $N$ is in progress; the version for every $N$ also needs $N$
+as an unknown inside one System, and non-domination as a checked
+clause.\footnote{Row~1a of
 Table~\ref{tab:minifab-assurance}.} Two short steps are argued in prose:
 the non-domination consequence drawn in the previous paragraph, and
 reading a finite run, or the needed finite prefix of an
@@ -82290,6 +82299,43 @@ the exact net, so it satisfies the exact start and wait
 conditions.\footnote{Row~6 of Table~\ref{tab:minifab-assurance}.} The upper
 bound uses the reading of ``immediately prior'' stated above.
 Correspondence from Kempf's text to this net is argued in prose.
+
+\paragraph{Throughput on the same route with releases.}\label{par:minifab-kempf-throughput}
+Add to the exact net one optional action that puts a new raw lot at the
+starts warehouse, at no cost and in no time, so that a policy may also
+choose when to release work; start with any number of raw lots and the
+rest of the plant as above. Whenever $n$ lots are at the outs
+warehouse at minute $t$, on any run under any policy,
+\[
+  105\,n \le t .
+\]
+Each lot needs $75$~minutes on the lithography tool at step~3 and
+$30$~minutes at step~6, and that tool serves one lot at a time. Dividing
+by $t$ and letting $t$ grow, no policy delivers more than one lot per
+$105$~minutes in the long run. In the other direction, one schedule
+reaches, at minute $4228$, a state with no activity in progress, and
+from there repeats a period of $1937$~minutes that returns every part
+of the plant except the outs warehouse to the same state, again with no
+activity in progress, and adds exactly $15$ lots to the outs warehouse. So for every
+$k\ge0$ some run has delivered $15k$ lots beyond that state by minute
+$4228+1937k$: a long-run rate of $15$ lots per $1937$~minutes, which is
+$81.3\%$ of the ceiling. This is not an optimality result.
+
+\emph{Assurance:} Both results are checked in geolog~26.12. The
+ceiling is proved by a weighted count of the work each lot has
+received on the lithography tool, including work held by running
+activities, which grows by at most one per minute on a relaxation
+without start and wait conditions; a checked map sends every exact run
+into it. The repetition uses a general theorem, proved once in the
+checker: if a finite segment of a run ends in its starting state padded
+by exactly $a$ extra lots at the outs warehouse, with the running
+activities' remaining times equal at both ends, then it can be repeated
+$k$ times for every $k$, adding $ka$ lots. It is applied with $a=15$ to
+the concrete schedule, whose prefix and period are replayed in the
+checker on the exact net.
+The schedule was found by an untrusted search. The limit (from finite
+observations to a long-run rate) and the ratio are argued in
+prose.\footnote{Row~6b of Table~\ref{tab:minifab-assurance}.}
 
 \paragraph{Good lots produced in one checked finite week after warm-up.}
 \begin{itemize}
@@ -84626,7 +84672,8 @@ Row & Result & Level & What was run & Kernel version & Accepted by \\
 \midrule
 1a & Item 1: floors, attaining runs, caps, and progress over every trace of at least $L^\ast(N)+10N+1$ steps, every $N$ &
   checked in geolog~26.12; two short steps argued in prose &
-  one satisfaction judgment built in two stages: a first map for the
+  one geolog theory map (not yet a Semantic Universe
+  satisfaction judgment), built in two stages: a first map for the
   floors, attainment and caps, and a second map that re-checks those
   clauses and adds progress and completion. The first stage adds
   $1.35$\,MB raw ($0.36$\,MB compressed), plus a $0.56$\,MB ($0.17$\,MB)
@@ -84716,6 +84763,16 @@ Row & Result & Level & What was run & Kernel version & Accepted by \\
   prove it is refused. Each of the three checker inputs is about
   $6.99$\,MB raw ($0.74$\,MB compressed); compiled gate (production,
   checking and encoding) $12.4$\,s wall, $0.46$\,GiB peak RSS &
+  geolog~26.12 &
+  reference checker, compiled \\
+6b & Item 6: throughput ceiling $105\,n\le t$ and a repeating schedule of $15$ lots per $1937$ minutes, with releases &
+  checked in geolog~26.12; limit and ratio argued in prose &
+  ceiling: a weighted count on a relaxation and a checked map from exact runs,
+  input $0.98$\,MB raw ($0.11$\,MB compressed), compiled run $9.2$\,s wall,
+  $0.18$\,GiB peak RSS; schedule: a general repetition theorem plus the
+  concrete prefix and period replayed on the exact net, input $8.94$\,MB
+  raw ($2.06$\,MB compressed), compiled run $27.6$\,s wall, $0.57$\,GiB
+  peak RSS; the claim that every pair of matching segment endpoints differs by exactly $16$ output lots is refuted in the checker &
   geolog~26.12 &
   reference checker, compiled \\
 \bottomrule
