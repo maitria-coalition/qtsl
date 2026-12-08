@@ -2101,18 +2101,38 @@ caps and its progress over every finite trace of the controller with
 at least $L^\ast(N)+10N+1$ steps are clauses of one theory map checked in
 geolog~26.12: it interprets a theory stating the floors, the attainment,
 the caps and the progress clause in a theory of the open net together
-with the controller's reachable states. This map is not yet a
-Semantic Universe judgment $\mathrm{System}\models\mathrm{Spec}$. In
-that judgment the controller would be a System of its own, composed
-with the net over a wiring of their shared interface; the composite's
-meaning would be a set of laws over records, and satisfaction would say
-that this set is one the Spec admits: inside the Spec's safety bound, and
-not inside any of the regions the Spec excludes. Restating item~1 in that form
-at a fixed $N$ is in progress; the version for every $N$ also needs $N$
-as an unknown inside one System, and non-domination as a checked
-clause.\footnote{Row~1a of
-Table~\ref{tab:minifab-assurance}.} Two short steps are argued in prose:
-the non-domination consequence drawn in the previous paragraph, and
+with the controller's reachable states.\footnote{Row~1a of
+Table~\ref{tab:minifab-assurance}.} There is also a checked Semantic
+Universe formulation $\mathrm{System}\models\mathrm{Spec}$ in
+geolog~26.12 at every $N$.\footnote{Row~1s of
+Table~\ref{tab:minifab-assurance}.} There the net and the controller
+are two Systems composed over a wiring of their shared interface, and
+the composite's meaning is a set of laws over records of its runs
+(words that keep the initial count and the ordered events). A
+satisfaction map sends each of the nine axioms of the Spec to a checked
+theorem; among them are the floor on the open net, the controller's cap
+(every positive observation at or after minute $L^\ast(N)$ has all $N$
+completions), an attaining run, nonblocking, and a finite budget of
+events. None of these theorems has a local given premise, the proofs
+that read record laws use only ordered-field axioms, and only finitely
+many small values of $N$ are treated as separate cases; all other $N$
+are handled symbolically. A second map discharges one further
+obligation, which links the law of an attaining run to the open net's
+own body, and fires one joint sequent in the Spec so extended, for
+every $N$: the same law of an attaining run lies in both the
+composite's body and the open net's body, with a goal point at minute
+$L^\ast(N)$; no positive goal point in a law of the open net's body is
+earlier than minute $L^\ast(N)$; and every wired prefix of a run of the
+composite extends to a run with a goal point at minute $L^\ast(N)$.
+Since the open net's body contains the runs of every policy, this lower
+bound on goal times does not depend on the policy, and no Systems of
+policies are quantified over. This formulation does not restate the
+progress clause over every long trace from the theory map above. The
+controller reads $N$ from its record, so what is certified is a family
+of policies, one for each $N$; a single policy facing $N$ as a demonic
+unknown is not yet established. Two short steps are argued in prose:
+the non-domination consequence drawn in the previous paragraph from
+the floors and the attainment, and
 reading a finite run, or the needed finite prefix of an
 infinite run, as one of the checker's traces, by appending each actual
 step to the walk on the branch the controller selects at the start. The
