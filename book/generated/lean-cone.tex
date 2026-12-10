@@ -92,6 +92,17 @@ theorem minkowski_diamond_spacelike_pair {x₀ : E} (hx : x₀ ≠ 0)
       ((⟨0, 0⟩ : Mink E) ≤ q ∧ q ≤ ⟨2, 0⟩) ∧
       ¬ p ≤ q ∧ ¬ q ≤ p
 \end{leansrc}
+\par\medskip\noindent{\small \texttt{SuFunctor.Universe.FellCloseds.}\texttt{\bfseries equalizerHomeomorph}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Universe/FellDescentEqualizer.lean}, line 287}\par\nopagebreak
+\begin{leansrc}
+def equalizerHomeomorph [R1Space α] (U : ι → Set α) (hUo : ∀ i, IsOpen (U i))
+    (hcov : ⋃ i, U i = univ) :
+    FellCloseds α ≃ₜ Equalizer U where …
+\end{leansrc}
+\par\medskip\noindent{\small \texttt{SuFunctor.Universe.fell.}\texttt{\bfseries not\_continuous\_restrictOpen\_seamBand}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Universe/FellSeamWitness.lean}, line 138}\par\nopagebreak
+\begin{leansrc}
+theorem not_continuous_restrictOpen_seamBand :
+    ¬ Continuous (restrictOpen seamBand)
+\end{leansrc}
 \par\medskip\noindent{\small \texttt{SuFunctor.Universe.FellCloseds.}\texttt{\bfseries compactSpace}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Universe/FellTopology.lean}, line 268}\par\nopagebreak
 \begin{leansrc}
 instance compactSpace : CompactSpace (FellCloseds α)
@@ -516,6 +527,12 @@ theorem not_satCredal_upper_rayC_geC (μ : SubPMF V) {A : Set V} {q : ℚ}
 theorem top_notMem_modelClass (D : SpecDnf K) :
     (⊤ : K → ℝ≥0∞) ∉ D.modelClass
 \end{leansrc}
+\par\medskip\noindent{\small \texttt{SuFunctor.Adequacy.}\texttt{\bfseries coupledSat\_rayPoint\_zero\_rwall}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Universe/RadialUniverse.lean}, line 383}\par\nopagebreak
+\begin{leansrc}
+theorem coupledSat_rayPoint_zero_rwall (c : SubPMF V → Prop) :
+    CoupledSat (rayPoint (SubPMF.zero V)) (rwall c)
+      {(⊤ : Plain.Pen V)}
+\end{leansrc}
 \par\medskip\noindent{\small \texttt{SuFunctor.Universe.General.}\texttt{\bfseries isClosed\_compile\_iff}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Universe/General/Closedness.lean}, line 308}\par\nopagebreak
 \begin{leansrc}
 theorem isClosed_compile_iff [Nonempty X] {f : Penalty X} :
@@ -748,6 +765,13 @@ theorem avoidsSureLossG_of_dominating {M' : Set (ProbabilityMeasure X)}
 \par\medskip\noindent{\small \texttt{Pointfree.}\texttt{\bfseries Prevision}}\hfill{\footnotesize \path{lean/pointfree/Pointfree/Prevision/Basic.lean}, line 286}\par\nopagebreak
 \begin{leansrc}
 structure Prevision (L : Type*) [Order.Frame L] where …
+\end{leansrc}
+\par\medskip\noindent{\small \texttt{Qtsl.Imprecise.InclusionWitness.}\texttt{\bfseries hurwicz\_ge\_pattern}}\hfill{\footnotesize \path{lean/qtsl-aux/QtslAux/Imprecise/InclusionWitness.lean}, line 163}\par\nopagebreak
+\begin{leansrc}
+theorem hurwicz_ge_pattern :
+    SubFam M0 M1 ∧ SubFam M1 M2 ∧
+      (1/2 ≤ hurwicz (1/2) M0 ind) ∧ ¬ (1/2 ≤ hurwicz (1/2) M1 ind) ∧
+      (1/2 ≤ hurwicz (1/2) M2 ind)
 \end{leansrc}
 \par\medskip\noindent{\small \texttt{SuFunctor.Universe.}\texttt{\bfseries singletons\_not\_definable}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Universe/Points.lean}, line 165}\par\nopagebreak
 \begin{leansrc}
@@ -1906,10 +1930,14 @@ theorem SpecDnf.mem_modelClass_withWall {D : SpecDnf K}
     {w σ : K → ℝ≥0∞} :
     σ ∈ (D.withWall w).modelClass ↔ w ≤ σ ∧ σ ∈ D.modelClass
 \end{leansrc}
-\par\medskip\noindent{\small \texttt{SuFunctor.Adequacy.}\texttt{\bfseries rwall\_singletonC}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Universe/RadialUniverse.lean}, line 303}\par\nopagebreak
+\par\medskip\noindent{\small \texttt{SuFunctor.Adequacy.}\texttt{\bfseries PortFeed}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Adequacy/HeatTorusInit.lean}, line 315}\par\nopagebreak
 \begin{leansrc}
-theorem rwall_singletonC (μ : SubPMF V) :
-    rwall (singletonC μ) = rayPoint μ
+def PortFeed (M : RingMesh) (D : ℝ) (T : Set ℝ) (g : ℝ → E) : Prop
+\end{leansrc}
+\par\medskip\noindent{\small \texttt{SuFunctor.Adequacy.}\texttt{\bfseries diagramDnf}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Adequacy/SemanticUniverseWiring.lean}, line 385}\par\nopagebreak
+\begin{leansrc}
+noncomputable def diagramDnf (L : List (SubPMF V → Prop)) :
+    SpecDnf (Plain.Joint V) where …
 \end{leansrc}
 \par\medskip\noindent{\small \texttt{SuFunctor.Adequacy.}\texttt{\bfseries idealPoint}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Adequacy/SemanticUniverseWiring.lean}, line 213}\par\nopagebreak
 \begin{leansrc}
@@ -1919,10 +1947,14 @@ noncomputable def idealPoint (μ : SubPMF V) : Plain.Pen V
 \begin{leansrc}
 noncomputable def toJoint (μ : SubPMF V) : Plain.Joint V where …
 \end{leansrc}
-\par\medskip\noindent{\small \texttt{SuFunctor.Adequacy.}\texttt{\bfseries diagramDnf}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Adequacy/SemanticUniverseWiring.lean}, line 385}\par\nopagebreak
+\par\medskip\noindent{\small \texttt{SuFunctor.Adequacy.}\texttt{\bfseries rayPoint}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Universe/RadialUniverse.lean}, line 295}\par\nopagebreak
 \begin{leansrc}
-noncomputable def diagramDnf (L : List (SubPMF V → Prop)) :
-    SpecDnf (Plain.Joint V) where …
+noncomputable def rayPoint (μ : SubPMF V) : Plain.Pen V
+\end{leansrc}
+\par\medskip\noindent{\small \texttt{SuFunctor.Adequacy.}\texttt{\bfseries rwall\_singletonC}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Universe/RadialUniverse.lean}, line 303}\par\nopagebreak
+\begin{leansrc}
+theorem rwall_singletonC (μ : SubPMF V) :
+    rwall (singletonC μ) = rayPoint μ
 \end{leansrc}
 \par\medskip\noindent{\small \texttt{SuFunctor.Adequacy.}\texttt{\bfseries coupledSat\_idealPoint\_cwall\_iff}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Adequacy/SemanticUniverseWiring.lean}, line 295}\par\nopagebreak
 \begin{leansrc}
@@ -1936,6 +1968,12 @@ theorem idealPoint_mem_diagramDnf_iff (L : List (SubPMF V → Prop))
     (μ : SubPMF V) :
     idealPoint μ ∈ (diagramDnf L).modelClass ↔ looseConj L μ
 \end{leansrc}
+\par\medskip\noindent{\small \texttt{SuFunctor.Plain.}\texttt{\bfseries semanticallyValid\_iff\_face}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Plain/CheckerFace.lean}, line 224}\par\nopagebreak
+\begin{leansrc}
+theorem semanticallyValid_iff_face (H : Hypernet) (seq : Sequent) :
+    seq.semanticallyValid H ↔
+      upperProb (admCyl H seq) (postEvt H seq)ᶜ = 0
+\end{leansrc}
 \par\medskip\noindent{\small \texttt{SuFunctor.Plain.}\texttt{\bfseries semanticallyValid\_iff\_subset}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Plain/CheckerFace.lean}, line 215}\par\nopagebreak
 \begin{leansrc}
 theorem semanticallyValid_iff_subset (H : Hypernet) (seq : Sequent) :
@@ -1945,12 +1983,6 @@ theorem semanticallyValid_iff_subset (H : Hypernet) (seq : Sequent) :
 \begin{leansrc}
 theorem upperProb_eq_zero_iff (B E : Set X) :
     upperProb B E = 0 ↔ E ∩ B = ∅
-\end{leansrc}
-\par\medskip\noindent{\small \texttt{SuFunctor.Plain.}\texttt{\bfseries semanticallyValid\_iff\_face}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Plain/CheckerFace.lean}, line 224}\par\nopagebreak
-\begin{leansrc}
-theorem semanticallyValid_iff_face (H : Hypernet) (seq : Sequent) :
-    seq.semanticallyValid H ↔
-      upperProb (admCyl H seq) (postEvt H seq)ᶜ = 0
 \end{leansrc}
 \par\medskip\noindent{\small \texttt{SuFunctor.Plain.}\texttt{\bfseries suppIn\_empty}}\hfill{\footnotesize \path{lean/su-functor/SuFunctor/Plain/CheckerFace.lean}, line 78}\par\nopagebreak
 \begin{leansrc}
@@ -2026,7 +2058,7 @@ theorem ProofObject.sound {H : Hypernet} {seq : Sequent}
 theorem check_sound {H : Hypernet} {seq : Sequent} (pf : ProofObject H seq)
     (_hcheck : check pf = true) : seq.semanticallyValid H
 \end{leansrc}
-\par\medskip\noindent Modules cited: \texttt{QtslAux.DiamondSite}, \texttt{QtslAux.DiamondTopology}, \texttt{SuFunctor.Site.TemporalTypeTheory}, \texttt{SuFunctor.Site.BehaviorSpec}, \texttt{SuFunctor.Site.CausalConcordance}, \texttt{SuFunctor.StateSpace}, \texttt{SuFunctor.StateSpace.FamCat}, \texttt{QtslAux.QuantumCovariance}, \texttt{QtslAux.OpenQuantum}, \texttt{QtslAux.QuantumRecords}, \texttt{QtslAux.QuantumDescent}, \texttt{QtslAux.QuantumStates}, \texttt{QtslAux.QuantumAssembly}, \texttt{QtslAux.QuantumDeterminacy}, \texttt{QtslAux.QuantumOuterStorey}, \texttt{SuFunctor.Universe.FellTopology}, \texttt{SuFunctor.Universe.FellRestrict}, \texttt{SuFunctor.Universe.FellSeamWitness}, \texttt{SuFunctor.Universe.FellDescent}, \texttt{SuFunctor.Universe.FellRecordLocus}, \texttt{SuFunctor.Universe.FellRecordWitness}, \texttt{SuFunctor.Universe.FellOnePoint}, \texttt{SuFunctor.Universe.FellCapacity}, \texttt{Pointfree.Frame.Presentation}, \texttt{Pointfree.Frame.HyperspacePresentation}, \texttt{Pointfree.Valuation.Basic}, \texttt{Pointfree.Valuation.Topology}, \texttt{Pointfree.Valuation.EscapeWitness}, \texttt{Pointfree.Valuation.Bridge}, \texttt{Pointfree.Measure.DaggerChart}, \texttt{SuFunctor.Universe.General}, \texttt{SuFunctor.Universe.Judgment}, \texttt{SuFunctor.Universe.Closure}, \texttt{SuFunctor.Universe.Generation}, \texttt{SuFunctor.Universe.Tents}, \texttt{QtslAux.Imprecise.MarginalCompat}, \texttt{QtslAux.Imprecise.MarginalCompatGeneral}, \texttt{SuFunctor.Universe.RadialUniverse}, \texttt{SuFunctor.StateSpace.FamCompletion}, \texttt{SuFunctor.Universe.VietorisStratum}, \texttt{SuFunctor.Universe.ImageChar}, \texttt{QtslAux.Imprecise.PenaltyCredalIso}, \texttt{SuFunctor.Universe.EpistemicStates}, \texttt{SuFunctor.Universe.General.CredalPoset}, \texttt{SuFunctor.Universe.General.Richardson}, \texttt{SuFunctor.Universe.CredalPoset}, \texttt{SuFunctor.Universe.HausdorffKL}, \texttt{SuFunctor.Adequacy.Envelope}, \texttt{SuFunctor.Adequacy.EnvelopeUnion}, \texttt{QtslAux.Imprecise.Credal}, \texttt{QtslAux.Imprecise.NaturalExtensionGeneral}, \texttt{QtslAux.Imprecise.NaturalExtension}, \texttt{QtslAux.LeakAware}, \texttt{SuFunctor.Universe.General.CrescentStratum}, \texttt{SuFunctor.Universe.HullClosure}, \texttt{SuFunctor.Site.GeneralWindow}, \texttt{SuFunctor.Plain.SeamDensity}, \texttt{Pointfree.MeasureAlgebra.Basic}, \texttt{Pointfree.Prevision.Basic}, \texttt{SuFunctor.QtslSem.SpecJudg}, \texttt{DoubleCat.Basic}, \texttt{DoubleCat.Functor.Lax}, \texttt{DoubleCat.DepSpan}, \texttt{SuFunctor.Universe.Marginalization}, \texttt{DoubleCat.WireSpan}, \texttt{SuFunctor.Plain.Penalty}, \texttt{SuFunctor.Plain.SpecFunctor}, \texttt{SuFunctor.Plain.Battery}, \texttt{SuFunctor.Site.WindowPenalty}, \texttt{SuFunctor.Site.SiteFunctor}, \texttt{SuFunctor.Site.Battery}, \texttt{SuFunctor.Site.MatchingFork}, \texttt{SuFunctor.Plain.GeneralFunctor}, \texttt{DoubleCat.Grothendieck}, \texttt{DoubleCat.Opfibration}, \texttt{DoubleCat.JudgLayer}, \texttt{QtslAux.Imprecise.Containment}, \texttt{QtslAux.Imprecise.ContainmentGeneral}, \texttt{QtslAux.Imprecise.CouplingGlue}, \texttt{QtslAux.Imprecise.FeasibilityGlue}, \texttt{SuFunctor.Plain.Seam}, \texttt{SuFunctor.Plain.GeneralSeam}, \texttt{SuFunctor.Universe.TransportCitizenship}, \texttt{SuFunctor.Universe.General.TransportGeneral}, \texttt{SuFunctor.Universe.DemonicClock}, \texttt{SuFunctor.Universe.General.DemonicGeneral}, \texttt{DoubleCat.CrossSite}, \texttt{SuFunctor.Spacetime.Base}, \texttt{SuFunctor.Universe.CertificateLayer}, \texttt{SuFunctor.Spacetime.Universe}, \texttt{SuFunctor.Target}, \texttt{SuFunctor.Adequacy.Inclusions}, \texttt{SuFunctor.Adequacy.Dtmc}, \texttt{SuFunctor.Adequacy.Pgm}, \texttt{SuFunctor.Adequacy.Mdp}, \texttt{SuFunctor.Adequacy.MdpDemonic}, \texttt{SuFunctor.Adequacy.DelayLine}, \texttt{SuFunctor.Adequacy.HeatTorus}, \texttt{SuFunctor.Adequacy.MarginalGlue}, \texttt{SuFunctor.Adequacy.HeatTorusInit}, \texttt{SuFunctor.Adequacy.SolutionSetMesh}, \texttt{SuFunctor.Plain.CheckerFace}, \texttt{SuFunctor.HypernetDouble}, \texttt{SuFunctor.Universe.General.CheckerAnchor}, \texttt{Qtsl.HypernetCospan}, \texttt{SuFunctor.HypernetInclusion}, \texttt{Qtsl.Soundness}.
+\par\medskip\noindent Modules cited: \texttt{QtslAux.DiamondSite}, \texttt{QtslAux.DiamondTopology}, \texttt{SuFunctor.Site.TemporalTypeTheory}, \texttt{SuFunctor.Site.BehaviorSpec}, \texttt{SuFunctor.Site.CausalConcordance}, \texttt{SuFunctor.StateSpace}, \texttt{SuFunctor.StateSpace.FamCat}, \texttt{QtslAux.QuantumCovariance}, \texttt{QtslAux.OpenQuantum}, \texttt{QtslAux.QuantumRecords}, \texttt{QtslAux.QuantumDescent}, \texttt{QtslAux.QuantumStates}, \texttt{QtslAux.QuantumAssembly}, \texttt{QtslAux.QuantumDeterminacy}, \texttt{QtslAux.QuantumOuterStorey}, \texttt{SuFunctor.Universe.FellTopology}, \texttt{SuFunctor.Universe.FellRestrict}, \texttt{SuFunctor.Universe.FellSeamWitness}, \texttt{SuFunctor.Universe.FellDescent}, \texttt{SuFunctor.Universe.FellRecordLocus}, \texttt{SuFunctor.Universe.FellRecordWitness}, \texttt{SuFunctor.Universe.FellOnePoint}, \texttt{SuFunctor.Universe.FellCapacity}, \texttt{Pointfree.Frame.Presentation}, \texttt{Pointfree.Frame.HyperspacePresentation}, \texttt{Pointfree.Valuation.Basic}, \texttt{Pointfree.Valuation.Topology}, \texttt{Pointfree.Valuation.EscapeWitness}, \texttt{Pointfree.Valuation.Bridge}, \texttt{Pointfree.Measure.DaggerChart}, \texttt{SuFunctor.Universe.General}, \texttt{SuFunctor.Universe.Judgment}, \texttt{SuFunctor.Universe.Closure}, \texttt{SuFunctor.Universe.Generation}, \texttt{SuFunctor.Universe.Tents}, \texttt{QtslAux.Imprecise.MarginalCompat}, \texttt{QtslAux.Imprecise.MarginalCompatGeneral}, \texttt{SuFunctor.Universe.RadialUniverse}, \texttt{SuFunctor.StateSpace.FamCompletion}, \texttt{SuFunctor.Universe.VietorisStratum}, \texttt{SuFunctor.Universe.ImageChar}, \texttt{QtslAux.Imprecise.PenaltyCredalIso}, \texttt{SuFunctor.Universe.EpistemicStates}, \texttt{SuFunctor.Universe.General.CredalPoset}, \texttt{SuFunctor.Universe.General.Richardson}, \texttt{SuFunctor.Universe.CredalPoset}, \texttt{SuFunctor.Universe.HausdorffKL}, \texttt{SuFunctor.Adequacy.Envelope}, \texttt{SuFunctor.Adequacy.EnvelopeUnion}, \texttt{QtslAux.Imprecise.Credal}, \texttt{QtslAux.Imprecise.NaturalExtensionGeneral}, \texttt{QtslAux.Imprecise.NaturalExtension}, \texttt{QtslAux.LeakAware}, \texttt{SuFunctor.Universe.General.CrescentStratum}, \texttt{SuFunctor.Universe.HullClosure}, \texttt{SuFunctor.Site.GeneralWindow}, \texttt{SuFunctor.Site.FellWindow}, \texttt{SuFunctor.Plain.SeamDensity}, \texttt{Pointfree.MeasureAlgebra.Basic}, \texttt{Pointfree.Prevision.Basic}, \texttt{SuFunctor.QtslSem.SpecJudg}, \texttt{DoubleCat.Basic}, \texttt{DoubleCat.Functor.Lax}, \texttt{DoubleCat.DepSpan}, \texttt{SuFunctor.Universe.Marginalization}, \texttt{DoubleCat.WireSpan}, \texttt{SuFunctor.Plain.Penalty}, \texttt{SuFunctor.Plain.SpecFunctor}, \texttt{SuFunctor.Plain.Battery}, \texttt{SuFunctor.Site.WindowPenalty}, \texttt{SuFunctor.Site.SiteFunctor}, \texttt{SuFunctor.Site.Battery}, \texttt{SuFunctor.Site.MatchingFork}, \texttt{SuFunctor.Plain.GeneralFunctor}, \texttt{DoubleCat.Grothendieck}, \texttt{DoubleCat.Opfibration}, \texttt{DoubleCat.JudgLayer}, \texttt{QtslAux.Imprecise.Containment}, \texttt{QtslAux.Imprecise.ContainmentGeneral}, \texttt{QtslAux.Imprecise.CouplingGlue}, \texttt{QtslAux.Imprecise.FeasibilityGlue}, \texttt{SuFunctor.Plain.Seam}, \texttt{SuFunctor.Plain.GeneralSeam}, \texttt{SuFunctor.Universe.TransportCitizenship}, \texttt{SuFunctor.Universe.General.TransportGeneral}, \texttt{SuFunctor.Universe.DemonicClock}, \texttt{SuFunctor.Universe.General.DemonicGeneral}, \texttt{DoubleCat.CrossSite}, \texttt{SuFunctor.Spacetime.Base}, \texttt{SuFunctor.Universe.CertificateLayer}, \texttt{SuFunctor.Spacetime.Universe}, \texttt{SuFunctor.Target}, \texttt{SuFunctor.Adequacy.Inclusions}, \texttt{SuFunctor.Adequacy.Dtmc}, \texttt{SuFunctor.Adequacy.Pgm}, \texttt{SuFunctor.Adequacy.Mdp}, \texttt{SuFunctor.Adequacy.MdpDemonic}, \texttt{SuFunctor.Adequacy.DelayLine}, \texttt{SuFunctor.Adequacy.HeatTorus}, \texttt{SuFunctor.Adequacy.MarginalGlue}, \texttt{SuFunctor.Adequacy.HeatTorusInit}, \texttt{SuFunctor.Adequacy.SolutionSetMesh}, \texttt{SuFunctor.Plain.CheckerFace}, \texttt{SuFunctor.HypernetDouble}, \texttt{SuFunctor.Universe.General.CheckerAnchor}, \texttt{Qtsl.HypernetCospan}, \texttt{SuFunctor.HypernetInclusion}, \texttt{Qtsl.Soundness}.
 
 \section{Hypernets: Primitive Functions}
 Citations from Chapter~\ref{ch:qtsl-hypernets}.
