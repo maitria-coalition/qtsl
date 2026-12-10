@@ -4,9 +4,15 @@
 % HAND CORRECTION (2026-11-23): this header and the stamp line under the
 % preface were edited by hand. The generated stamp said "tree 6f92a81",
 % pairing the 03:24 UTC render with a commit made at 12:11 UTC; it now says
-% the body was first committed there. Everything else is generator output.
+% the body was first committed there.
+% HAND CORRECTION (2026-12-10): the preface paragraph on the checker face
+% (semanticallyValid_iff_face) was narrowed by hand to identify validity of
+% base-stratum sequents over wire networks at their valuation carrier, without
+% identifying QTSL rule flow, behavioural or Markov-kernel semantics with
+% the semantic universe's satisfaction judgment. Carry it into the generator's
+% preface before the next regeneration. Everything else is generator output.
 % Otherwise do not hand-edit: regenerate with `bl-book --emit-fragment` and
-% re-copy (a regeneration writes a fresh render time and tree, so the hand
+% re-copy (a regeneration writes a fresh render time and tree, so the 2026-11-23
 % correction is not needed after one).
 % Lean statements are extracted from the sources at emission and hash-bound;
 % verifier receipts were consulted at emission (their in-text badges
@@ -69,12 +75,15 @@ universe\textquotesingle s satisfaction judgment
 (chapter~\ref{ch:qtsl-semantic-universe}), at the sequent\textquotesingle s
 exact valuation carrier --- a sequent is semantically valid iff the
 upper probability of its conclusion\textquotesingle s complement
-vanishes under the credal compile of its premise
+vanishes under the credal compile of its premise-and-admissibility
 cylinder\textquotesingle s possibilistic wall
 (\texttt{semanticallyValid\_iff\_face}, module
-\texttt{SuFunctor.Plain.CheckerFace}) --- so each soundness theorem
-in this catalogue is, through that identification, a statement about
-the semantic universe\textquotesingle s own judgment.
+\texttt{SuFunctor.Plain.CheckerFace}). The identification concerns the
+validity of base-stratum sequents over their wire networks (the
+\emph{hypernets} of chapter~\ref{ch:qtsl-hypernets}) at their
+valuation carrier; it does not by itself identify the flow,
+behavioural, or Markov-kernel semantics of QTSL rules with the
+semantic universe\textquotesingle s satisfaction judgment.
 
 Each rule of the calculus gets one section here, carrying five
 ingredients. (i)~The rule itself, typeset in Steele\textquotesingle s

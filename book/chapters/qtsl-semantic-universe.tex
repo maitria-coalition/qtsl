@@ -52,9 +52,10 @@ book commits to throughout~\cite{dalrymple26imprecise}. Via the \emph{radial
 compile}, each belief denotes a closed radial \emph{body} in the space of
 subprobability distributions over records. The \emph{hyperspace} of closed \emph{sets} of
 closed bodies is the next storey; Systems are singleton elements of the
-hyperspace. A Spec denotes a \emph{constructible class} within the hyperspace,
-i.e., an element of the same hyperspace's finitary constructible algebra, which
-constitutes the fibre of Specs. At the hyperspace storey and above, the order
+hyperspace. A Spec denotes a class within the hyperspace; when its presenting data
+are lower semicontinuous that class is \emph{constructible}, an element
+of the hyperspace's finitary constructible algebra. The classes Specs
+denote constitute the fibre of Specs. At the hyperspace storey and above, the order
 of the universe is \emph{inclusion} --- membership of a singleton in a class,
 containment of one class in another --- and ultimately, $\left\llbracket
 \mathrm{System} \vDash \mathrm{Spec} \right\rrbracket \coloneqq \left(
@@ -62,15 +63,17 @@ containment of one class in another --- and ultimately, $\left\llbracket
 \mathrm{Spec} \right\rrbracket\right)$ (like Willems' ``behavioral
 approach''~\cite{willems07}, but at full imprecise-probabilistic altitude). The
 pointwise order on beliefs is the same order seen one storey below, exchanged
-with inclusion by the compile (\autoref{sec:su-hyperspace}), although
-specifications which arise through this compile alone can only express safety,
-not liveness (the incorporation of liveness specs crucially relies on the
-``hit-and-miss'' aspect of hyperspace topology).
+with inclusion by the compile (\autoref{sec:su-hyperspace}). Inclusion
+alone tests containment; Spec atoms add finitely many \emph{escape
+clauses}, existential tests that a body reach outside a given demand
+(\autoref{sec:su-classes}). Reading an escape clause as temporal
+liveness, and establishing its topological regularity, require
+separate hypotheses.
 
 Wiring is composition in a double category whose base holds interfaces and
 wiring patterns and whose fibres hold Specs --- the \textbf{double category of
 System Specs}, assembled by a \textbf{double Grothendieck construction} whose
-obligations are formally-verified end to end (\autoref{sec:su-composition}) and
+obligations are kernel-checked (\autoref{sec:su-composition}) and
 checked with Lean as well as SafeVerify and \texttt{nanoda}. The chapter is
 written against a single mechanized development, and each storey's definitions
 cite their machine counterparts by module and theorem name beside the
@@ -79,9 +82,10 @@ statement.
 \paragraph{How to read this chapter.} Figure~\ref{fig:su-storeys} is the map. The
 \emph{causal order} fixes the events and the two relations --- causality and
 chronology --- from which the temporal geometry is made
-(\autoref{sec:su-causal-order}). The \emph{site} is derived from that order ---
-its windows are causal diamonds and its coverage is a theorem, not a choice ---
-and, equipped with duration and tangency, governs how records glue into
+(\autoref{sec:su-causal-order}). The \emph{site} is defined from that
+order alone --- its windows are causal diamonds, and its interior
+coverage is proved to be a Grothendieck topology --- and, equipped
+with duration and tangency, governs how records glue into
 trajectory spaces (\autoref{sec:su-site}). A \emph{record} is an observation
 history over a window's stages, a classical duration-carrying history along
 each of its worldlines, and every temporal clause of the specification logic
@@ -95,8 +99,9 @@ functionals on probability distributions over records, ordered pointwise
 (\autoref{sec:su-denotation}).
 The \emph{hyperspace} holds their bodies, with Systems as singleton elements
 and inclusion as the order (\autoref{sec:su-hyperspace}). The \emph{fibre of
-Specs} holds the constructible classes, on which conjunction is intersection
-and disjunction is union, the latter forced (\autoref{sec:su-classes}). The
+Specs} holds the classes Specs denote --- constructible whenever their
+presenting data are lower semicontinuous --- on which conjunction is
+intersection and disjunction is union, the latter forced (\autoref{sec:su-classes}). The
 \emph{composition construction} carries the semantics of wiring: decoration
 functors on the interfaces-and-wirings base --- the authoritative total
 carrying coupled-DNF presentations of constructible classes as fibre data ---
@@ -106,8 +111,8 @@ The storeys then assemble: the \emph{Semantic Universe} itself, the chapter's
 headline object, is stated whole as the iterated total --- Specs over
 interfaces over site-profiles --- in \autoref{sec:su-total}. And a final
 section before the receipts (\autoref{sec:su-checker-anchor}) is the adapter:
-how the wall fragment --- the fragment the shipped checkers actually certify
---- embeds into the universe, stated only after the universe is complete on its
+how checked hypernet-sequent verdicts embed in the wall fragment of
+the universe, stated only after the universe is complete on its
 own terms. Four families of material can be deferred without losing the thread.
 The generalization columns of \autoref{sec:su-site} --- causal diamonds,
 general relativity, open quantum systems, branching time --- exist to show that
@@ -177,20 +182,18 @@ complete. Second, the \emph{limit} of the method: by the theorems of
 Hawking--King--McCarthy and Malament \cite{hkm76, malament77}, the causal order
 of a distinguishing spacetime determines its topology, its differential
 structure, and its \emph{conformal} class --- and nothing more. Durations are
-precisely the conformal factor the order forgets. Everything the order does
-know is \emph{derived} in the next section (Definition~\ref{def:su-spacetime-site})
---- windows, coverage, and the coverage's well-behavedness are theorems of
-$(\le, \ll)$, not choices --- and everything it cannot know, \textbf{duration}
-and \textbf{tangency}, enters there as additional declared structure. The
-division of data is a theorem in both directions, and the structured-site
-definition of the next section is organized around it.
+precisely the conformal factor the order forgets. The next section
+builds the site from $(\le, \ll)$ alone
+(Definition~\ref{def:su-spacetime-site}) --- diamond windows and an
+interior coverage, with the topology axioms proved --- and adds
+\textbf{duration} and \textbf{tangency} as declared structure on top.
 
 
 \section{Spacetime as a Structured Site} \label{sec:su-site}
 
-The site is \emph{derived} from the causal order --- windows and coverage are
-theorems of $(\le, \ll)$ --- while \textbf{duration} and \textbf{tangency} are
-declared on top. This section gives the derived object first
+The site is built from the causal order alone, while
+\textbf{duration} and \textbf{tangency} are declared on top. This
+section gives the derived site first
 (Definition~\ref{def:su-spacetime-site}), then the classical instantiation --- the
 value at which every classical artefact of this book lives --- and the
 factored form of the construction, so that what is derived and what is
@@ -230,7 +233,8 @@ On a diamond that is not chronologically thick ($a \not\ll b$) the covering
 condition is vacuous, so every sieve covers --- in particular the empty one,
 which forces every sheaf to a point on that diamond: the derived form of the
 classical excision of duration zero (\texttt{mem\_of\_not\_thick}).
-More generally the chronology acts as a \emph{descent dial}. The degenerate
+More generally the chronology acts as a \emph{descent dial}, so the
+topology theorem certifies a coverage without singling one out. The degenerate
 choice $\ll\, =\, \le$ is admissible and its derived topology is the
 \emph{coarsest Grothendieck topology} --- only the maximal sieve covers, so
 sheaves are exactly presheaves and no gluing is ever demanded
@@ -922,7 +926,7 @@ mutually orthogonal, correlated with the branch alternatives at the
 state; hypotheses deliberately weaker than the projections of the
 consistent-histories literature --- forces the decoherence
 functional of its branch family diagonal, so the branch weights form
-an honest finitely additive probability row, the object the
+an honest finitely additive probability row, an object of the shape the
 belief storey consumes. That is Gell-Mann and Hartle's
 records-imply-consistency direction \cite{gellmann92}, mechanized
 together with its biconditional for pure exhaustive families and
@@ -932,7 +936,9 @@ that no hypothesis can be dropped (module
 kernel-checked witness --- there is a weakly consistent branch
 family admitting no record family at all --- so records genuinely
 select among consistent decompositions rather than relabelling
-them. On the coverage side: over a two-site observable net on
+them. These are theorems of finite-dimensional matrix algebra; they
+supply no denotation map from the quantum model into the universe of
+beliefs. On the coverage side: over a two-site observable net on
 Minkowski diamonds, gluing fails inside the state body, and it
 fails where entanglement lives. The Bell state and the maximally
 mixed state restrict identically along every member of a spacelike
@@ -1058,10 +1064,11 @@ order, branch weights as a measure --- is non-canonical relative to
 the universal-wavefunction reading, because branch structure is
 decoherence-emergent and decomposition-dependent, so a certificate
 over a branching order would certify a claim about a \emph{chosen}
-decomposition. (The asymmetry grounding this judgement is % spell-ok: judgement (discretionary sense)
-kernel-checked in the quantum paragraphs above: records force
-consistency of a branch family, and consistency alone supplies no
-records.) That is why the open-quantum column above enters
+decomposition. (The quantum paragraphs above supply the asymmetry: records force
+\emph{medium decoherence} --- a diagonal decoherence functional ---
+while weak consistency alone need not supply records; for pure
+exhaustive finite families, medium decoherence does supply them.) That is why the open-quantum column
+above enters
 through the master-equation flow over an ordinary site, with
 measurement records as classical stochastic processes read by
 record-level probabilities.
@@ -1480,10 +1487,9 @@ The records of a window live in a definite space --- the strata to
 follow quantify over exactly it. Per \autoref{sec:su-records}, a
 speed-bounded record over a window is its graph, a closed subset of
 a stage-times-state ambient, and the record class carries the Fell
-topology on closed sets. The Fell topology is moreover \emph{the}
-hyperspace topology that glues along directed open covers --- the
-descent theorem below, kernel-checked --- so the record carrier is a
-sheaf of compact spaces for exactly the interior coverage the site
+topology on closed sets. The Fell topology glues along directed open
+covers --- the descent theorem below, kernel-checked --- so the record
+carrier is a sheaf of compact spaces for the interior coverage the site
 already adopted (whose covers are directed by pair-filteredness), at
 fixed state fibre.
 
@@ -1599,13 +1605,14 @@ cover under a state sheaf constant on the window being covered).
 For every such cover,
 $\mathbb{H}(W) \to \varprojlim_{W' \in \mathrm{cover}} \mathbb{H}(W')$
 is a homeomorphism, and on that stratum $\mathbb{H}$ is a sheaf on
-$(\mathcal{T}, J)$ valued in compact Hausdorff spaces. (A site
-whose coverage violated the first hypothesis would owe its own
-descent theorem --- the kernel fixtures below show both directedness
-and the miss face sharp --- and under a genuinely varying state
-sheaf the restriction legs compose the clip with a proper
-pushforward, whose sheaf property is prose-grade design, not an
-instance of the kernel theorem.)
+$(\mathcal{T}, J)$ valued in compact Hausdorff spaces. Directedness
+is essential to this inclusion-indexed formulation. For every open
+cover of a preregular ($R_1$) ambient, \texttt{equalizerHomeomorph}
+instead proves descent for families of closed sets that agree on
+pairwise overlaps. Under a genuinely
+varying state sheaf the restriction legs compose the clip with a
+proper pushforward, whose sheaf property is prose-grade design, not
+an instance of the kernel theorem.
 \end{proposition}
 
 Compactness arrives with no
@@ -1631,17 +1638,19 @@ a seam, and escape to $\infty_W$ are boundary members of the
 carrier, rather than pathologies excluded by fiat.
 
 \paragraph{The seam fork, and why sheafification decides it.}
-The ambient uses the \emph{open interior} of the stage space, and
-this is forced, not chosen. Restriction to a \emph{closed} subwindow
+The ambient uses the \emph{open interior} of the stage space, a choice
+with structural consequences. Restriction to a \emph{closed} subwindow
 fails Fell-continuity at records with a jump exactly on the seam: a
 family of records with jumps at times $u' + \tfrac1n$ converges in
 Fell to the record jumping at $u'$, but the closed-clip images stay
 at Hausdorff distance $\ge 1$ forever, because the limit's clip
 carries a zero-duration post-jump stage on the seam that no
-approximant's clip carries. (The witness is hybrid-only: for pure
-flows under the speed bound, closed clipping is continuous; the fork
-is exactly the price of jumps. It is kernel-checked as a refuting
-fixture beside the clip lemma.) The resolution is that the
+approximant's clip carries. This jump witness is kernel-checked
+(\texttt{not\_continuous\_restrictOpen\_seamBand}). Closed clipping
+can fail even for speed-zero pure flows with varying lifetimes:
+prose-proven, the constant-state graphs $[1/n,1] \times \{0\}$ converge
+to $[0,1] \times \{0\}$, but their clips to $(-\infty,0]$ are empty
+while the limit's clip contains $(0,0)$. The resolution is that the
 site had already made the decision: the closed-window record
 presheaf is not a sheaf --- a matching family over a window's
 interior cover determines the record on the union of the members'
@@ -1657,13 +1666,14 @@ requires it; seam data returns in the anchored-tower presentation
 movement that returns absolute time as the internal clock, which is
 the germ row of the logic--site contract (F3).
 
-One coverage, three independent derivations, no shared premises: the
-interior coverage is simultaneously the behavioural choice (Schultz
-and Spivak omit endpoint gluing for composability of behaviours), the
-continuity choice (closed clipping is discontinuous at seam jumps),
-and the descent choice (Theorem~\ref{thm:su-fell-descent} needs
-directed opens). A choice made for behavioural reasons is forced
-again by continuity and a third time by descent.
+One coverage, three independent motivations: the interior coverage
+is the behavioural choice (Schultz and Spivak omit endpoint gluing
+for composability of behaviours), it avoids the discontinuity of
+closed clipping at seams, and its covers are directed, which the
+inclusion-indexed form of Theorem~\ref{thm:su-fell-descent}
+consumes. These motivations agree; none makes the interior coverage
+the only admissible one --- the equalizer form of descent holds for
+every open cover of a preregular ambient.
 
 \subsection{The Record Locus}
 
@@ -1921,12 +1931,9 @@ dials, and the $\omega$-semialgebraic upgrade moves only the former
 --- test regions stay rational-semialgebraic, which is where
 certificate rows need them, since a certificate row refuting
 $\mathrm{Hit}(V)$ consumes $V$'s polynomial presentation. Second, the
-hit-and-miss generators over this basis are precisely the
-\emph{crescent} shape the class stratum of
-\autoref{sec:su-classes} builds its spec classes from --- one
-closed demand cut by finitely many open escapes --- so the carrier's
-determination principle, the checker's test regions, and the spec
-logic's atoms speak one geometry. In the vocabulary of coalgebraic
+hit-and-miss generators over this basis and the specification
+crescents of \autoref{sec:su-classes} use related containment-and-escape
+geometry, but they are different families on different carriers. In the vocabulary of coalgebraic
 logic the generators are Moss's cover modality $\nabla$ applied to
 the basis (the presentation of the Vietoris powerlocale by generators
 and relations \cite{venema12}); the internal one-sentence reading ---
@@ -1944,7 +1951,7 @@ kernel-checked form above.
 Four
 interfaces, each consumed downstream with its receipt already in
 hand: (i) per window, a compact Hausdorff second-countable hyperspace
-with a crescent basis --- the home of the class stratum; (ii)
+with a countable hit-and-miss basis; (ii)
 Fell-continuous restrictions, so preimages of locally closed classes
 are locally closed, and class-level structure transports
 contravariantly along the site for free; (iii) the descent
@@ -1984,18 +1991,19 @@ functionals on the subprobability carrier $\Delta_{\le 1}(\mathcal{X})$; the
 members of the universe are the \emph{radial} ones --- height determined by
 a law's direction alone --- and on those the compile of
 \autoref{sec:su-hyperspace} is exact: graded functionals on probability
-laws on one side, closed radial \emph{sets} of subprobability laws on the
-other, the functional presentation for arithmetic and the body presentation
+laws on one side, nonempty closed radial \emph{sets}
+of subprobability laws on the other, the functional presentation for
+arithmetic and the body presentation
 for order. The partiality paragraph below says how a leaky process reads.)
 Membership in the universe is lower
 semicontinuity, \emph{and nothing else}: convexity is not an
 admissibility condition, and the convex members form distinguished
 subclasses of the universe rather than the universe
 (Remark~\ref{rem:su-body-atlas}). Specs consume the same stock one
-storey up: a Spec's denotation is a constructible class of the
-bodies these beliefs compile to
-(\autoref{sec:su-hyperspace}~and~\autoref{sec:su-classes}), so the
-beliefs of this section are the raw material of both sides of the
+storey up: a presented Spec denotes a class of the bodies these beliefs
+compile to, constructible when its presenting data are lower semicontinuous
+(\autoref{sec:su-hyperspace}~and~\autoref{sec:su-classes}). The beliefs
+of this section are therefore the raw material of both sides of the
 eventual judgments, and of the composition calculus's fibre data.
 
 A single coin toss already exhibits the range. Over the two-point
@@ -2023,9 +2031,11 @@ radial stock, under the
 compile of \autoref{sec:su-hyperspace}, it is exchanged,
 anti-monotonically, with \emph{inclusion} of bodies, and inclusion
 is the form in which everything above this storey --- classes,
-fibres, and the judgments of later chapters --- consumes it. No
-satisfaction judgment is defined in this chapter; what the chapter
-fixes is the ordered universe those judgments will be read in.
+fibres, and the judgments of later chapters --- consumes it. The
+satisfaction relation itself is inclusion of a System's singleton in a
+Spec's class (\autoref{sec:su-hyperspace}); later chapters connect
+particular specification and certificate judgments to it at their
+stated scopes.
 
 \begin{remark}[Mechanization status of the universe stratum]
 \label{rem:su-judgment-mechanized}
@@ -2499,8 +2509,8 @@ contrast, is the arithmetic of an empty index set, not a verdict: a
 liveness-shaped judgment carries an existential commitment --- the
 class stratum below writes it as an escape clause,
 $K \cap S(v)^{\complement} \neq \varnothing$ --- that the bottom
-body can never witness, because the zero measure never leaves any
-demand's body. Reading the vacuous $+\infty$ as satisfaction of
+body can never witness on the compiled probability face, because
+zero belongs to every demand's body. Reading the vacuous $+\infty$ as satisfaction of
 every positive lower threshold would decide those judgments in the
 wrong direction. The mechanized verdict split of
 Remark~\ref{rem:su-envelope-reconciliation} enforces the
@@ -2510,17 +2520,16 @@ bottom body is the unique credal set with empty slice
 (\texttt{maxSlice\_rayC\_empty\_iff}), and the ray's zero element is
 the universal refuter of every positive threshold read over the
 whole set (\texttt{not\_satCredal\_upper\_rayC\_geC}). The verdict
-profile of infeasibility is therefore \emph{all safety, no
-liveness}: an infeasible denotation satisfies every safety
-constraint and witnesses no liveness demand --- the sound behaviour
-for the denotation of infeasibility --- and the presented class
-stratum builds the profile in structurally: every presented atom's
-liveness family carries the properness demand, so the infeasible
-system belongs to no presented atom's class
+profile of the bottom body on the compiled probability face is thus
+\emph{all safety, no escape}. On the exact joint-penalty carrier, the
+everywhere-infinite penalty belongs to no presented atom's class
 (\texttt{top\_notMem\_modelClass};
-Remark~\ref{rem:su-presupposition-fork}), the refusal located in
-the liveness conjunct alone while the safety containment holds
-throughout.
+Remark~\ref{rem:su-presupposition-fork}). The distinct radial-wall
+entry \texttt{rayPoint 0} is finite at the zero joint and satisfies
+every radial-wall atom whose only mark is the properness demand: its
+ray contains zero, which witnesses that mark at the joint carrier, and
+every radial wall admits zero
+(\texttt{coupledSat\_rayPoint\_zero\_rwall}).
 \end{remark}
 
 \begin{definition}[Beliefs on the probability face; the
@@ -2538,19 +2547,17 @@ $f \colon \Delta(\mathcal{X}) \to [0,\infty]$ is
   \;\subseteq\; \Delta_{\le 1}(\mathcal{X}),
 \]
 and the \emph{belief of} a credal body $S$ is
-$f_S(\mu) := -\log g_S(\mu)$. The two directions are mutually
-inverse bijections between the lower semicontinuous beliefs
-on $\Delta(\mathcal{X})$ and the credal bodies on
-$\mathcal{X}$ --- lower semicontinuity on the belief side
-corresponds exactly to closedness on the body side, with no further
-condition on either --- under which the grade dictionary
-reads $g_{S(f)} = e^{-f}$, and inclusion of credal bodies
-corresponds anti-monotonically to the pointwise order on beliefs:
-$S(f) \subseteq S(h)$ iff $f \ge h$. The everywhere-infinite belief
-compiles to the bottom credal body $S(\infty) = \{0\}$ --- never to
-the empty set --- so infeasibility (the sum of two contradictory
-beliefs, say) denotes a lawful credal body and the
-correspondence has no excluded cases.
+$f_S(\mu) := -\log g_S(\mu)$. Under the standing structure, with
+$\mathcal{X}$ nonempty, the two directions are mutually inverse
+bijections between the lower semicontinuous beliefs on
+$\Delta(\mathcal{X})$ and the credal bodies on $\mathcal{X}$, under
+which the grade dictionary reads $g_{S(f)} = e^{-f}$, and inclusion
+of credal bodies corresponds anti-monotonically to the pointwise
+order on beliefs: $S(f) \subseteq S(h)$ iff $f \ge h$. The
+everywhere-infinite belief compiles to the bottom credal body
+$S(\infty) = \{0\}$ --- never to the empty set, which is not a
+credal body --- so infeasibility (the sum of two contradictory
+beliefs, say) denotes a lawful credal body.
 \end{definition}
 
 \begin{remark}[Mechanization status of the compile correspondence]
@@ -3180,13 +3187,14 @@ assertion's body is a credal body and not a convex one (the
 kernel-checked witness of the epistemic-states module: the diagonal
 mixture of two deterministic independencies is perfectly
 correlated), which is why citizenship in this universe is lower
-semicontinuity and never a shape axiom. The distinction is invisible
-at the lower-prevision stratum by construction --- expectation is
-affine in the model, so a body and its closed convex hull have the
-same lower envelope on every gamble --- and taking the hull is
-exactly \emph{demonic-choice} semantics: the correct reading where
-an adversary may mix admitted laws, and a canonical representative
-rather than a definitional ingredient everywhere else. The classical
+semicontinuity and never a shape axiom. For nonempty families of
+full-mass laws and bounded continuous gambles, the lower envelope is
+unchanged by passing to the closed convex hull and does not decrease
+when the family shrinks. These assertions concern families of laws;
+no corresponding body-level assertion for radially maximal slices is
+claimed here. On the full-mass stratum taking the hull gives
+\emph{demonic-choice} semantics, where an adversary may mix admitted
+laws, rather than a definitional ingredient. The classical
 ``largest credal set'' formulation is thus recovered, not
 presupposed: it is the demonic representative of the body-level
 universal property. The point-free face of envelope coherence
@@ -3269,12 +3277,13 @@ grammar adopts wherever the operator appears: $H_\alpha$ is a
 \emph{root-only} query operator with no congruence rule, evaluated
 by the two passes that do compose and mixed once at the root, and
 any verdict at $\alpha > 0$ renders as a design score, never as a
-guarantee. The structural derivation sits beside the
-kernel-checked counterexample: an interior blend mixes a
-refinement-monotone and a refinement-antitone quantity, so it is
-not monotone in the universe's refinement order and therefore not
-an entailment-shaped operator at all --- the root-only restriction
-is the order speaking.
+guarantee. On nonempty families of full-mass laws and bounded
+continuous gambles, an interior blend mixes refinement-monotone and
+refinement-antitone quantities. A kernel-checked full-mass example
+shows that such a blend need not be monotone under refinement
+(\texttt{hurwicz\_ge\_pattern}); this argument makes no claim about
+arbitrary radially maximal subprobability slices. The root-only
+restriction follows separately from the tower counterexample.
 Attitude lives in the query. Systems carry none.
 \section{The Hyperspace Storey}
 \label{sec:su-hyperspace}
@@ -3352,11 +3361,11 @@ unchanged (\autoref{sec:su-composition}).
 \paragraph{Systems are singleton elements.} A System enters the
 storey as the singleton $\{S(\sigma)\}$ of its body --- an
 \emph{ideal point} of the hyperspace. The name records a theorem,
-not a convention --- singletons are not spec-definable (no formula
-of the spec syntax denotes a one-point class:
-\texttt{singletons\_not\_definable}, with its upper-open companion),
-so a precise refinement can never be pinned by Spec syntax and
-selection data is certificate content, never formula content. And
+not a convention: on the finite-outcome probability carrier, no
+presented class isolates a proper lower semicontinuous belief
+(\texttt{singletons\_not\_definable}, with its upper-open companion).
+Within that scope a precise refinement cannot be pinned by Spec syntax,
+and selection data is certificate content, not formula content. And
 the embedding leaves no residue: membership of a body in a class is
 inclusion of its singleton in the class --- the fibre order of
 \autoref{sec:su-composition}, at one window
@@ -3381,9 +3390,8 @@ crescents, which live in the \emph{finitary constructible algebra}
 of the hyperspace. Entailment denotes inclusion of classes, and a
 finite blocking criterion decides it. Every demand the logic places
 on this structure is discharged as a theorem, and the section ends
-where the theorems currently end: at the algebra's boundary, where
-the attitude classes of \autoref{sec:su-denotation} provably live
-outside it, and where a completion question stands open.
+where the theorems end: at a partial result on the attitude classes
+of \autoref{sec:su-denotation}, and at an open completion question.
 
 What a logic may ask of its classes was settled long before this
 book. Categorical logic, since Lawvere, reads predicates as objects
@@ -3510,15 +3518,14 @@ than atom by atom: no finite $\vee/\wedge$ combination of crisp
 reach-avoid classes separates the constant systems $1$ and $0$ ---
 every wall admits both or excludes both --- while a graded floor
 does (\texttt{exists\_genClosure\_reachAvoid\_not\_crispGenerated}).
-The stratum is then \emph{exactly} the completion of graded
-reach-avoid under the calculus's two connectives: a class is
-constructible if and only if it is a finite disjunction of finite
-conjunctions of graded reach-avoid atoms, kernel-checked at both
-strata (\texttt{genClosure\_reachAvoid\_iff\_exists\_specDnf} on an
+Presented specification classes are then \emph{exactly} the completion
+of the graded reach-avoid classes under finite unions and binary
+intersections, kernel-checked at both strata
+(\texttt{genClosure\_reachAvoid\_iff\_exists\_specDnf} on an
 arbitrary carrier;
 \texttt{genClosure\_reachAvoidCres\_iff\_exists\_specDnf} in the
-hyperspace, with constructibility of the generated algebra as
-\texttt{isConstructibleUnion\_of\_genClosure\_reachAvoidCrescentsLsc}).
+hyperspace); with lower semicontinuous data they are constructible
+(\texttt{isConstructibleUnion\_of\_genClosure\_reachAvoidCrescentsLsc}).
 The decomposition inside a single atom is conjunctive, exactly: a
 liveness \emph{set} is the intersection of the singleton-liveness
 atoms sharing its floor
@@ -3532,7 +3539,7 @@ all: within one atom it is mark-join (\texttt{dip\_sup\_iff}), so
 the $\vee$ the completion spends is spent entirely on unions of
 classes. Two boundary readings earn the ``exactly.'' The empty
 disjunction is generated --- the false Spec, the empty class ---
-while the empty conjunction is deliberately not: no constructible
+while the empty conjunction is deliberately not: no presented
 class is trivially true, because every presented atom carries the
 properness demand (Remark~\ref{rem:su-presupposition-fork}), and
 that same mark is what closes the completion using \emph{binary}
@@ -3543,9 +3550,9 @@ reads: a Spec of this logic is a finite monotone combination of
 reach-avoid demands whose avoidance is priced rather than binary
 and whose reach is a strict undercut of a graded bar --- and the
 wall fragment (\autoref{sec:su-checker-anchor}) is the crisp
-sublanguage through which checked verdicts embed.
+sublanguage through which checked hypernet-sequent verdicts embed.
 
-\subsection{Classes: the Constructible Algebra}
+\subsection{Classes: Presented Classes and the Constructible Algebra}
 
 \begin{definition}[Spec class, and the constructible sets]
 \label{def:su-constructible}
@@ -3556,8 +3563,9 @@ $\mathrm{dnf}\bigl((u_i, \mathcal{D}_i)_i\bigr) = \bigcup_{i<n}
 \mathrm{cres}(u_i, \mathcal{D}_i)$. A subset of the hyperspace is
 \emph{constructible}, in the finitary sense, when it is a finite
 union of locally closed sets
-(\texttt{SuFunctor.Universe.IsConstructibleUnion}). The classes of
-the stratum are the constructible sets.
+(\texttt{SuFunctor.Universe.IsConstructibleUnion}). With lower
+semicontinuous data the presented classes are constructible; the
+converse is not claimed.
 \end{definition}
 
 Two boundaries in that definition are deliberate. The notion is
@@ -3565,19 +3573,21 @@ finitary rather than spectral, and the mechanization defines it
 directly instead of reusing a library notion: on a connected
 compact Hausdorff hyperspace the spectral-space constructible
 algebra, generated by compact open sets, degenerates to the
-trivial one, while the finitary algebra is the one the spec syntax
-generates. And the family is closed under the operations the
-calculus performs: finite unions by definition, finite
-intersections because crescents intersect to crescents
+trivial one, while the presented classes form a family within the
+finitary constructible sets. And the family is closed under the
+operations the
+calculus performs: finite unions by definition and binary
+intersections because finite-mark crescents intersect to crescents
 (\texttt{crescentClass\_inter\_crescentClass}) and intersection
 distributes over union by the powerset frame law
-(\texttt{inter\_dnfClass\_append}). Top and bottom are the trivial
-atom's class and the empty disjunction. Systems enter the stratum
-as the ideal points of \autoref{sec:su-hyperspace}: the singleton
-class $\{S(\sigma)\}$ of a System's body, spec-undefinable, with
-membership read as inclusion.
+(\texttt{inter\_dnfClass\_append}). The trivial atom's class is the
+largest presented class (all proper bodies), not the whole hyperspace;
+the empty disjunction is the bottom. Systems enter as the ideal points
+of \autoref{sec:su-hyperspace}: the singleton class $\{S(\sigma)\}$ of
+a System's body, with membership read as inclusion, and
+spec-undefinable at the scope stated there.
 
-What makes this algebra \emph{the} fibre, rather than one
+What makes this family \emph{the} fibre, rather than one
 candidate among several, is transport. The composition calculus of
 \autoref{sec:su-composition} reindexes classes along wirings, and
 the transport dictionary makes reindexing \emph{preimage} at the
@@ -3632,9 +3642,8 @@ verdicts are data. The connectives combine finished verdicts and
 never reach inside a face, so a compound judgment survives wiring
 face by face even though no monotonicity survives at all. In
 brief: \emph{a Spec mixes verdicts}. The one operator in this book
-that mixes the passes themselves, before any verdict is taken,
-cannot live in this stratum; that refusal now has a theorem, and
-it is the subject of the attitude subsection below.
+that mixes the passes themselves, before any verdict is taken, is the
+subject of the attitude subsection below.
 
 \subsection{The Disjunction Theorem}
 
@@ -3909,7 +3918,7 @@ joints along wire maps (Definition~\ref{def:su-state-spaces}).
 
 The existential the tradition asks for does exist, kernel-checked,
 one storey below the classes. Hiding a wire is the
-lower-semicontinuous envelope of inf-projection along the visible
+lower semicontinuous envelope of inf-projection along the visible
 marginal, and against every citizen of the universe it is adjoint
 to belief pullback on the nose:
 $\varphi \le \mathrm{hide}_{p}\,\sigma$ iff
@@ -3961,17 +3970,18 @@ saturation residue of Remark~\ref{rem:su-transport-citizenship})
 records the obligation under its own name, the image--preimage
 adjunction on class fibres (\autoref{sec:su-receipts}).
 
-\subsection{Attitude Classes: Outside, by Theorem}
+\subsection{Attitude Classes: The Finite-Chord Boundary}
 \label{sec:su-attitude-classes}
 
-The refusals so far were designed; this one is proved. Recall the
+The refusals so far were designed; this subsection proves a finite-chord
+obstruction. Recall the
 attitude operator of \autoref{sec:su-denotation}: Hurwicz's
 optimism--pessimism blend \cite{hurwicz51},
 $H_\alpha(h) = \alpha\, \overline{E}(h) + (1-\alpha)\,
 \underline{E}(h)$, admitted into the grammar as a root-only query
 with no congruence rule, because interior blends fail the tower
-property and are not monotone in the refinement order (the
-exact-rational counterexample and the order-theoretic derivation
+property and, on the full-mass stratum, need not be monotone in the
+refinement order (the exact-rational counterexamples and the derivation
 both live in that section, and the specification language records
 the restriction, \S\ref{sec:spec-lang-hurwicz}). That settled the
 operator's grammar. It left a class-stratum question open. The
@@ -3979,12 +3989,12 @@ operator's grammar. It left a class-stratum question open. The
 $\{\,K \mid \vartheta \le H_\alpha(h)(K)\,\}$ is a definite subset
 of the hyperspace like any other, and nothing yet stops a reader
 from asking whether some Spec --- perhaps an ingenious compound
-one --- denotes it. The answer is no, and the reason is a
-decomposition worth having in its own right.
+one --- denotes it. The decomposition below gives a partial answer.
 
 Fix the exact stratum (finitely presented credal sets over
 finitely supported laws --- the stratum where certificates live),
-a bounded claim $h$, and a threshold $\vartheta$. Call a pair
+a bounded rational-valued claim $h$, and a rational threshold
+$\vartheta$ and attitude $\alpha$. Call a rational pair
 $(a,b)$ an \emph{admissible chord} when
 $\vartheta \le \alpha a + (1-\alpha) b$. Each chord names one
 atom-shaped demand: an escape face at $a$ --- some admitted law
@@ -4000,21 +4010,17 @@ chords, of their crescents
 class is therefore a disjunction of Specs --- an \emph{infinitary}
 one, indexed by a half-plane of chords.
 
-Infinitary, and irreducibly so. For a genuinely mixed attitude,
-$0 < \alpha < 1$, no finite subfamily of chords yields the class:
-against any finite list of admissible chords, a two-point model
-sits on the Hurwicz line beyond every listed escape face, meeting
-the threshold while escaping every listed crescent
-(\texttt{finite\_chords\_strict}). Figure~\ref{fig:su-chords}
-shows the geometry. In the plane of the two envelope values, one chord's
-crescent covers a closed quadrant; the attitude class covers the
-half-plane above a line of strictly negative slope; and finitely
-many quadrants make a staircase, which never covers a sloped line.
-Since every Spec denotes a finite union of crescents, no Spec
-denotes an attitude class. The grammar's root-only restriction
-thus reappears at the class stratum as a theorem about
-denotations: the operator does not merely lack inference rules;
-the classes it carves lie outside the algebra every Spec inhabits.
+For a genuinely mixed rational attitude, $0 < \alpha < 1$, the
+finite-chord obstruction lets the model and gamble vary: against any
+finite list of admissible rational chords, the theorem constructs a
+two-point model and rational gamble, depending on the list, that meets
+the Hurwicz threshold while escaping every listed crescent
+(\texttt{finite\_chords\_strict}). Figure~\ref{fig:su-chords} shows
+the geometry: one chord's crescent covers a closed quadrant, whereas
+the threshold lies above a line of strictly negative slope and finitely
+many quadrants make a staircase. The theorem rules out a uniform finite
+list of these chord crescents; it does not settle definability by
+arbitrary finite unions of specification crescents.
 
 \begin{figure}[t]
 \centering
@@ -4047,17 +4053,11 @@ the classes it carves lie outside the algebra every Spec inhabits.
     node[right=2pt, font=\small]
     {$b$ \ (floor level: worst case)};
 \end{tikzpicture}
-\caption{Why no finite disjunction reaches a mixed attitude,
-  drawn in the plane of the two envelope values
-  $(\overline{E}(h), \underline{E}(h))$. Each admissible chord
-  $(a,b)$ contributes one crescent, which covers the closed
-  quadrant above and to the right of its corner; chords are
-  demands, so their corners need not be attainable pairs. The
-  attitude class covers the half-plane above the chord line.
-  Finitely many quadrants form a staircase, and the starred model
-  sits on the line beyond every listed escape face: it meets the
-  Hurwicz threshold and escapes every listed crescent
-  (\texttt{finite\_chords\_strict}).}
+\caption{The chord geometry in the plane of envelope values
+  $(\overline{E}(h), \underline{E}(h))$: each admissible chord
+  contributes the quadrant above and to the right of its corner,
+  while the shaded half-plane is the Hurwicz threshold region.
+  The starred point lies on its boundary beyond the listed escape faces.}
 \label{fig:su-chords}
 \end{figure}
 
@@ -4067,8 +4067,9 @@ envelope pass and returns a Boolean, and the connectives combine
 finished Booleans, which is why compound judgments transport face
 by face. $H_\alpha$ adds the two passes into one scalar before any
 verdict is taken, and the sum behaves as neither pass: it has no
-single polarity, so no one face discharges it; it is not monotone
-along refinement, so it is not an entailment-shaped operator; and
+single polarity, so no one face discharges it; it need not be monotone
+along refinement on the full-mass stratum (\autoref{sec:su-denotation}),
+so nothing makes it entailment-shaped; and
 it is not stable under composition, because the chord attained at
 the root re-chooses when kernels chain --- which is what the tower
 failure of \autoref{sec:su-denotation} says, read through the
@@ -4082,9 +4083,9 @@ certificate pair \emph{is} a choice of disjunct. A finitely
 presented certificate layer for attitude thresholds therefore
 carries its chord as data and never enumerates the class --- one
 more instance of a pattern this universe keeps producing: where a
-class refuses finite presentation, its certificates do not
-(compare the disjunction property's choice byte above, and the
-properness mark).
+class is an infinitary union of finitely certifiable pieces, a
+certificate names one piece and stays finite (compare the disjunction
+property's choice byte above, and the properness mark).
 
 \subsection{Beneath the Atoms: the Graded Layer}
 
@@ -4244,12 +4245,14 @@ both comparison squares discharged definitionally
 and the closure package for persistent families) --- and the exact
 assembly is the general one's kernel-checked sub-instance along the
 seam (\texttt{penExtM\_comp\_toMeas},
-\texttt{IsPersistentM.seamRestrict}). The same assembly restated
-over the Fell carrier itself --- Borel-on-Fell as the measurability
-datum, the carrier section's clip as the restriction --- is an open
-obligation of the closing ledger, not a receipt in hand; the
-restriction leg is not part of the debt, its measurability being a
-corollary of the landed Fell-continuity of clip-to-open
+\texttt{IsPersistentM.seamRestrict}). The extension calculus and
+persistence closure are also kernel-checked over the Fell carrier
+itself, for open windows and proper state maps
+(\texttt{SuFunctor.Site.FellWindow}); comparing that form with the
+function presentation along graph-then-closure additionally assumes
+that graph closure is measurable on both windows.
+The restriction leg's measurability is a corollary of the landed
+Fell-continuity of clip-to-open
 (Remark~\ref{rem:su-carrier-mechanized}). The descent results below
 were never joint-stratum-bound at all: their ambient is an
 arbitrary topological space (the class-descent module is
@@ -4417,9 +4420,8 @@ Matching families are not closed under the window-wise composition
 of decorations: there exist matching families $\Phi, \Psi$ over a
 two-window system whose componentwise composite (the window
 compositor of Definition~\ref{def:su-house-functor}, applied per
-window) is not matching. Persistent families are closed under every
-operation of the decoration calculus --- tight transport, cell
-transport, composition, and the unit.
+window) is not matching. Persistent families are closed under tight
+transport, cell transport, composition, and the unit.
 \end{theorem}
 
 The witness is small enough to describe: over a stage line with one
@@ -4585,9 +4587,10 @@ dimension (the window-indexed persistent families of
 \autoref{sec:su-sheaf} --- the fibre of Specs); the
 \emph{coupled-DNF} functor carries
 the constructible presentations of \autoref{sec:su-classes} as
-fibre data,
-refines the Spec functor along a kernel-checked comparison cell,
-and its total is the development's authoritative
+fibre data. The coupled-DNF and Spec functors have componentwise
+transport comparisons on surjective state maps; no comparison
+transformation compatible with their compositors is asserted. The
+coupled-DNF functor's total is the development's authoritative
 \texttt{SingleSiteSemanticUniverse} --- the double category of System Specs,
 whose site-indexed culmination, the chapter's headline object, is
 stated whole in \autoref{sec:su-total}.
@@ -4599,9 +4602,10 @@ discipline, Zeno exclusion --- are side-condition oracles recomputed
 on each composite, because they could not be object-level: two
 individually causal couplings can close an algebraic loop, so
 composition does not preserve them. And the fibres are \emph{Specs},
-not System entities: a System enters the total through
-its denotation, as an ideal point of a fibre, and the entity-level
-stratum (simulation witnesses as fibre morphisms, refinement as a
+not System entities: a System is read through its denotation as a
+window-wise ideal point, and its singleton family enters the
+persistent-family total when the extension-compatibility condition of
+\autoref{sec:su-total} holds; the entity-level stratum (simulation witnesses as fibre morphisms, refinement as a
 fibred structure over this one) is a design layer above the
 total, recorded in the ledger, not part of it.
 Figure~\ref{fig:su-two-storey} draws the destination: the wiring base
@@ -4889,7 +4893,7 @@ marginal is not closed
 (\texttt{exists\_lowerSemicontinuous\_not\_lowerSemicontinuous\_infProj})
 --- so the naive hidden-wire denotation can exit the universe.
 Second, the repair is judgment-invisible: hiding taken as the
-lower-semicontinuous envelope of the inf-projection changes no
+lower semicontinuous envelope of the inf-projection changes no
 judgment against any citizen of the universe --- the envelope is a
 reflector, and domination against a hidden-wire system never
 evaluates the infimum at all, resolving upstairs as ordinary
@@ -5158,10 +5162,11 @@ image-level transport of a presentation's model class is exactly the
 model class of the atom-level transport cut to the transport's range
 --- the transport structure theorem of
 Remark~\ref{rem:su-transport-citizenship} instantiated at the wiring
-base (\texttt{specMap\_modelClass\_eq}), the inclusion half being
-the comparison cell in the inclusion-ordered fibres
+base (\texttt{specMap\_modelClass\_eq}), its inclusion half holding
+componentwise in the inclusion-ordered fibres
 (\texttt{specMap\_modelClass\_subset}, with its cell-component
-companions). Away from the surjective stratum the two genuinely part
+companions); no compositor-compatible comparison transformation is
+asserted. Away from the surjective stratum the two genuinely part
 company, and the atom-level operation is the one under which the
 fibres keep their constructible presentations: at the finite
 stratum, through the seam of Remark~\ref{rem:su-seam-mechanized},
@@ -5187,11 +5192,14 @@ step, not a new composition theory --- is an obligation recorded in
 the ledger (\autoref{sec:su-receipts}).
 
 \paragraph{Systems in the total: ideal points, and the order as
-the fibre carriers' order.} A System enters the class-level total
-as an ideal point of its interface's fibre --- the persistent family of
-singletons of its window denotations, which is a global member by
-descent (\autoref{sec:su-sheaf}) --- and the two structural
-facts that make the embedding harmless are both battery theorems:
+the fibre carriers' order.} Singleton window denotations form an
+object of the persistent-family total only when they satisfy
+$\mathrm{penExt}_{VW}(\sigma_V) = \sigma_W$ for each window
+inclusion $V \subseteq W$ (the persistence condition, read on singletons); this condition is not automatic for
+arbitrary Systems. Where it holds, a System enters the class-level
+total as the ideal point given by its persistent family of singleton
+window denotations (\autoref{sec:su-sheaf}). Two structural facts
+about the embedding are battery theorems:
 the embedding is \emph{monoidal} for composition (singleton
 decorations compose to the singleton of the composite:
 \texttt{singleton\_boxplusW}, \texttt{transport\_singletonW} ---
@@ -5318,14 +5326,12 @@ infinite), and strictness witnessed on a compact carrier, the
 finite counterexample above entering as the loaded instance ---
 finite discrete carriers are already of the standing generality
 (\texttt{binaryComposite\_ne\_glue},
-\texttt{sublevel\_ssubset\_glue\_witness}). The direction of the containment is the
-sound one --- certificates bound every element of the glue, hence a
-fortiori the composite --- and the gap is conservatism, never
-unsoundness; by the wall-blindness lemma of
-\autoref{sec:su-checker-anchor}, no wall-fragment verdict can
-even
-observe it, so the conservatism costs only the graded successor,
-and there per-slice.
+\texttt{sublevel\_ssubset\_glue\_witness}). Every property
+established for all joints in a glue sublevel holds for all joints in
+the corresponding additive-composite sublevel. The containment gap
+is conservative for universal sublevel certificates and invisible
+to wall comparisons (\autoref{sec:su-checker-anchor}); it does not
+establish sound composition of escape demands.
 
 \paragraph{Inconsistency and feasibility.} Because beliefs add,
 two wirings can compose to the everywhere-infinite belief --- which
@@ -5334,8 +5340,11 @@ lawful decoration: composing contradictory constraints \emph{should}
 denote infeasibility, and it does so first-class, with the
 boundary verdicts of \autoref{sec:su-classes}
 adjudicating which classes an infeasible composite inhabits ---
-every safety containment, no liveness escape, hence no presented
-atom's class (Remark~\ref{rem:su-maximal-slice}
+every safety containment and no escape demand on the compiled probability
+face. On the exact joint-penalty carrier the everywhere-infinite penalty
+belongs to no presented atom's class, while the radial-wall entry for
+the bottom body still meets properness-only atoms
+(Remark~\ref{rem:su-maximal-slice}
 and~Remark~\ref{rem:su-presupposition-fork}).
 Properness of a
 composite has an existential characterization with a constructive
@@ -5394,9 +5403,10 @@ one along the seam (\texttt{SuFunctor.Plain.GeneralSeam}:
 weight-function laws at the finite stratum, finitely supported
 joints at
 the exact stratum, subprobability Borel joints at the general
-stratum --- thus form a kernel-checked nested ladder, and every
-statement this chapter makes across
-stocks factors through these seams.
+stratum --- thus form a kernel-checked nested ladder. The named seam
+theorems relate these three presentations; other carrier-generic and
+probability-measure results are used only at their explicitly stated
+types.
 \end{remark}
 
 \subsection{Transport, Clocks, and Profiles}
@@ -5442,7 +5452,8 @@ both directions independently (\autoref{sec:su-sheaf}). The
 packaging is the authoritative total above: the decoration
 functor re-instantiated with DNF-presented constructible fibres,
 atom-level transport and composition built on exactly these element
-cores, and the comparison cell supplied by the structure theorem;
+cores, and the componentwise transport comparisons supplied by the
+structure theorem on surjective state maps;
 the composite-atom liveness set is carried by the compositor
 itself (pulled union, properness mark absorbed). Strata, stated
 plainly: everything this remark names is kernel-checked at the
@@ -5596,9 +5607,10 @@ grammar can enforce.
 \subsection{The Monoidal, 2-Functorial, and Certificate Layers}
 
 \paragraph{The monoidal and 2-functorial layers.} The juxtaposition
-tensor on the wiring base, and with it the symmetric monoidal
-structure of the assembled total, ride a hypothesis package on the
-decoration functor --- fiberwise tensors with coherence data, plus
+tensor on the wiring base provides the starting point; a symmetric
+monoidal structure on the assembled total would require a hypothesis
+package on the decoration functor --- fibrewise tensors with coherence
+data, plus
 two families of mediating cells against the compositors --- whose
 status this book reports with its receipts and its history, in
 \autoref{sec:su-receipts}: the package's axioms are mechanized
@@ -5606,7 +5618,9 @@ as named mixins whose satisfaction and refutation are decidable
 over cyclic-group graded models, the dependency table among them
 machine-checked, and the package's original version omitted an
 independent associator--interchange axiom, witnessed by a finite
-graded model. The
+graded model. The abstract countermodel proves independence of the
+named associator--interchange predicate in the mechanized coherence
+package. The
 2-functorial layer --- maps of decoration data inducing maps of
 assembled totals, with an isomorphism of hom-categories onto the
 strictly projection-compatible functors --- is kernel-checked at
@@ -5793,10 +5807,11 @@ discharge.
 \begin{remark}[Mechanization status of the Semantic Universe]
 \label{rem:su-total-mechanized}
 \sloppy
-Kernel-checked, end to end, by one-line consumption of the generic
-Grothendieck theorems of \autoref{sec:su-composition} (the lifting
-calculus never inspects fibre internals, so the site grading costs
-it nothing): the iterated total is
+Kernel-checked for the supplied decoration functor: the
+pseudo-double-category structure and the projection's
+discrete-double-opfibration property are inherited from the generic
+double Grothendieck theorems of \autoref{sec:su-composition}, whose
+lifting calculus never inspects fibre internals. The iterated total is
 \texttt{SemanticUniverse} in module
 \texttt{SuFunctor.Spacetime.Universe} --- the double Grothendieck
 total of \texttt{spacetimeSpecFunctor}, which is the landed
@@ -5930,7 +5945,10 @@ vocabulary of \texttt{SuFunctor.Adequacy.EnvelopeUnion}; same
 section) is the first genuinely imprecise square: a set-valued
 bottom edge, one singleton inclusion per policy, reconciled with
 the credal reading through the radially maximal slice, with its
-degenerate cases mechanized. The \emph{delay-line}
+degenerate cases mechanized. Its policy set is the stationary
+randomized policies with rational action probabilities, at every finite
+horizon; history-dependent schedulers and the convex hull of the
+stationary policies' laws lie outside the square. The \emph{delay-line}
 square (\texttt{SuFunctor.Adequacy.DelayLine};
 \autoref{sec:mt-dde}) leaves the stochastic engines --- the
 first spatially extended cell, making delay differential equations
@@ -5942,7 +5960,14 @@ is the first where the cover tier genuinely bites, the ring-closing
 wall carrying the mesh's holonomy obligation. The seventh square
 (\texttt{SuFunctor.Adequacy.HeatTorusInit}; same section) ports the
 mesh square's initial face as an exposed boundary trace along the
-window's own filter, and, beside the squares, the set stratum of
+window's own filter. The heat initial-data square identifies the mesh
+solutions satisfying the initial trace with the records of global
+periodic solutions attaining that trace, without asserting their
+nonemptiness; consistency for general initial data assumes the feed
+hypothesis \texttt{PortFeed} (the existence of such a global solution),
+while consistency is proved for constant and resonant single-mode feeds.
+Beside the squares, the set
+stratum of
 the same mesh is adjudicated rather than left to intuition
 (\texttt{SuFunctor.Adequacy.SolutionSetMesh}; same section), the
 first consumer of the record carrier's equalizer-descent form:
@@ -5956,43 +5981,34 @@ wiring stratum
 stochastic squares to the coupled membership relation of the
 semantic
 universe's fibres, per square, with no new induction --- the
-squares' feeding lemmas are consumed whole. Systems enter the
-fibres through one door, the radial wall of the precise constraint
-(\texttt{rwall\_singletonC}): a law's entry \emph{is} its ray, the
-body of the precise belief in that law, and the judgment bridge is
-ray-shaped --- a law's entry meets a constraint's wall atom exactly
-when the law satisfies the constraint
-(\texttt{SuFunctor.Universe.RadialUniverse}; the bridge in three
-forms, unconditional at full mass). The wiring squares themselves
-are kernel-checked on the \emph{slice} presentation of that entry
-(\texttt{idealPoint}: the wall vanishing at the law's joint alone,
-across the injective scalar seam \texttt{SubPMF.toJoint}), and the
-two presentations are verdict-equivalent against every radial
-constraint at every mass --- the slice is the ray's radially
-maximal slice, the reconciliation the envelope stratum proves and
-the radial module sharpens: judged identically, the slice is
-nevertheless \emph{not itself a member} of the universe (no belief
-compiles to a pinned point, \texttt{compile\_ne\_singleton}), so it
-is a computation device of the wiring stratum, never a denotation.
-Compiled diagrams become members of the fibre as single-disjunct
-DNF presentations (\texttt{diagramDnf}) whose safety face is the
-wall of
-the conjunction's image and whose liveness set is exactly the
-properness demand; and the membership bridge
+squares' feeding lemmas are consumed whole. The \texttt{diagramDnf}
+wiring squares use the pinned entry \texttt{idealPoint}~$\mu$: its
+membership is equivalent to the classical law constraint. This entry
+is the wall vanishing at the law's joint alone, across the injective
+scalar seam \texttt{SubPMF.toJoint}; the squares do not use the ray
+entry \texttt{rayPoint}~$\mu$. For a nonzero law, the pinned singleton
+is not the body of a radial belief (\texttt{compile\_ne\_singleton}),
+and so is not an ideal point in the sense of
+\autoref{sec:su-hyperspace}. The ray-shaped bridge to a law's body
+uses radialized floors instead (\texttt{rwall\_singletonC},
+\texttt{SuFunctor.Universe.RadialUniverse}); the squares themselves
+establish the constraint-side membership equivalence, not a System
+denotation by a pinned singleton. Compiled diagrams give
+single-disjunct DNF presentations (\texttt{diagramDnf}) whose safety
+face is the wall of the conjunction's image and whose liveness set
+is exactly the properness demand; and the membership bridge
 (\texttt{coupledSat\_idealPoint\_cwall\_iff}) carries all four
 stochastic squares through one equivalence
 (\texttt{idealPoint\_mem\_diagramDnf\_iff}) ---
 membership of the law's entry in the compiled presentation's
 model class is equivalent to the law being the classical semantics,
 for the chain, the graphical model, the fixed-policy decision
-process, and, at the set stratum, the demonic face. Properness is
-free at every law's entry, the bottom law included --- the lawful
-denotation of infeasibility is proper, and a jointly unsatisfiable
-compiled conjunction denotes the bottom body, never an exclusion of
-the inconsistent world
-(\texttt{contradictory\_composite\_denotes\_bot}); no law enters as
-the inconsistent system, and the inconsistent system belongs to no
-presented diagram's model class.
+process, and, at the set stratum, the demonic face. An unsatisfiable
+compiled conjunction has an everywhere-infinite floor and an empty
+model class. Separately, on the radial carrier, a conjunction of
+contradictory support constraints admits only the zero law, and its
+entry is the bottom body
+(\texttt{contradictory\_composite\_denotes\_bot}).
 Two boundaries: the wiring is
 \emph{per-carrier} --- the fibre's record space is supplied
 directly, and the construction of the wire object from the compiled
@@ -6008,11 +6024,11 @@ $\sigma$-additive infinite-horizon extension (Ionescu--Tulcea) a
 named separate stratum, never smuggled; the differential squares
 are stated over open time windows, their record-tier content
 pointwise. \emph{Envelope}: precise
-frames include by the exact singleton at the constraint stratum,
-and the reconciliation with the credal reading --- the ray's
-maximal slice is the singleton, verdicts agree kind by kind, with
-the zero-law boundary and the down-closure hypothesis stated ---
-is the kernel-checked bridge of
+frames include by the exact singleton at the constraint stratum; the
+ray's maximal slice is that singleton, with the zero-law boundary and
+the down-closure hypothesis stated, and the ray bridge runs through
+radialized floors rather than pinning floors. This
+reconciliation is the kernel-checked bridge of
 Remark~\ref{rem:su-envelope-reconciliation}, composed once per
 square rather than re-proven; deterministic frames include their
 solution sets at the possibilistic stratum, with per-solution
@@ -6042,38 +6058,36 @@ adequacy stratum).
 The universe is now complete on its own terms: beliefs and their
 order, bodies and their hyperspace, constructible classes, fibres
 over the wiring base. This section is the adapter --- everything
-about how the fragment the shipped checkers actually certify
-embeds into that universe is collected here, after
+about how checked hypernet-sequent verdicts embed into that
+universe is collected here, after
 the universe and before the receipts, so that no definition above
 owes anything to the checker and every checker fact below is an
 instance, not an axiom.
 
 \begin{proposition}[The restriction theorem: walls]
 \label{prop:su-restriction}
-Call a belief a \emph{wall} when it is the indicator of a
-closed set $C \subseteq \Delta_{\le 1}(\mathcal{X})$ --- zero
-on $C$, infinite off it; convexity is not part of the notion (the
-mechanized wall takes arbitrary closed sets), though every wall the
-shipped grammar denotes is in fact convex --- half-spaces and their
-intersections --- as a theorem, not a requirement. Every judgment kind of the shipped
-specification grammar denotes a wall \emph{at its carrier}: the
-checker's valuation spaces are countable and discrete, where every
-event is clopen and both threshold polarities close, so the
-probability atoms $\mathsf{P}_{\ge p}[\varphi]$ and
-$\mathsf{P}_{\le p}[\varphi]$ denote closed half-spaces of laws
-and sequent validity an intersection of such. (Over a
-general record space of the standing structure, event evaluation
-$\mu \mapsto \mu(A)$ is not weakly continuous for arbitrary Borel
-$A$, and threshold sets close by the Portmanteau polarity
-discipline: lower bounds $\mu(A) \ge p$ give closed sets for
-\emph{closed} events, upper bounds $\mu(A) \le p$ for \emph{open}
-events; the grammar's event classes are chosen to obey it.) On
-walls the universe's order is equivalent to the classical verdict:
-$\sigma \ge \chi_C$ iff every law admitted at finite
-height lies in $C$. The shipped checker's verdicts are comparisons
-in the universe's order, restricted to walls; nothing
-re-adjudicates under the graded reading.
+Call a belief a \emph{wall} when it is the indicator $\chi_C$ of a
+closed set $C \subseteq \Delta_{\le 1}(\mathcal{X})$ --- zero on $C$,
+infinite off it; convexity is not part of the notion (the mechanized
+wall takes arbitrary closed sets). On walls the universe's order is
+equivalent to the classical verdict: $\sigma \ge \chi_C$ iff every
+law admitted at finite height lies in $C$.
 \end{proposition}
+
+Which checked verdicts are wall comparisons is a separate question.
+For hypernet sequents it is answered at the sequent's valuation
+carrier, kernel-checked: a sequent is valid iff the upper probability
+of its conclusion's complement vanishes under the compile of the
+premise-and-admissibility cylinder's wall
+(\texttt{semanticallyValid\_iff\_face}, module
+\texttt{SuFunctor.Plain.CheckerFace}). The probability-threshold
+atoms $\mathsf{P}_{\ge p}[\varphi]$ and $\mathsf{P}_{\le p}[\varphi]$
+are interpreted through path laws of Markov kernels, and no
+corresponding bridge to wall comparisons is established here. Over a
+general record space of the standing structure, event evaluation
+$\mu \mapsto \mu(A)$ is not weakly continuous for arbitrary Borel $A$:
+$\{\mu(A) \ge p\}$ is closed for closed $A$, and $\{\mu(A) \le p\}$
+for open $A$.
 
 \begin{proposition}[The bridge theorem: tolerance slices]
 \label{prop:su-bridge}
@@ -6088,13 +6102,13 @@ For any $\sigma, \varphi \colon \Delta_{\le 1}(\mathcal{X}) \to
 (Left to right is monotonicity of sublevels. Right to left, at each
 $\mu$: if $\sigma(\mu) = \infty$ the inequality at $\mu$ is
 automatic; otherwise instantiate $s = \sigma(\mu)$.) A graded
-comparison is therefore
-equivalently a family of crisp containments indexed by a rational
-tolerance --- each slice a comparison of today's wall shape about a
-derived object --- and this slice family is the graded order's
-\emph{certification chart}: a producer may certify slices
-incrementally, while the composed claim remains the single
-domination statement.
+comparison is therefore equivalently a family of crisp containments
+indexed by tolerances (rational ones suffice; see below) --- each slice
+a comparison of today's wall shape about a derived object --- and this
+slice family is the graded order's \emph{certification chart}. A
+producer may certify individual slices incrementally; full domination
+follows from the rational tolerances or a separately proved sufficient
+family, including a finite reduction.
 \end{proposition}
 
 \paragraph{Why the universe grades at all, and what grading costs
@@ -6129,9 +6143,7 @@ summand is, so $\{\sigma_1 + \sigma_2 < \infty\} =
 only the finiteness set ($\sigma \ge \chi_C$ iff
 $\{\sigma < \infty\} \subseteq C$). Sum-composition and
 join-composition therefore give identical verdicts against every
-wall --- every exactness question the graded universe opens, it
-opens at the graded successor, and there as quantified conservatism
-in the safe direction, never as unsoundness. A companion
+wall; the gap between them is visible only to graded comparisons. A companion
 invisibility governs convexity: against a convex Spec, a System and
 its biconjugate (greatest convex lower semicontinuous minorant)
 receive identical verdicts, so system-side non-convexity is
@@ -6316,17 +6328,18 @@ alongside the inclusion's three other transformation laws
 \texttt{SuFunctor.HypernetInclusion}), and the
 double-category-library instantiation of the decoration functor is
 the packaged inclusion itself (\texttt{hnetInclusion}, module
-\texttt{SuFunctor.HypernetDouble}). Kernel-checked, in this
-repository's certificate-calculus soundness
-development (the \texttt{Qtsl} package under \texttt{lean/qtsl},
-whose per-rule statements \autoref{ch:qtsl-manual} quotes
-beside each rule): the valuation, satisfaction, and validity
-definitions the anchor instantiates, and the theorem that every
-certificate object of the calculus witnesses its sequent's semantic
-validity --- total over the rule catalogue, by structural recursion
-with one lemma per rule (\texttt{ProofObject.sound}, with its
-checker-level face \texttt{check\_sound}, module
-\texttt{Qtsl.Soundness}).
+\texttt{SuFunctor.HypernetDouble}). The packaged \texttt{hnetInclusion}
+is defined over the content-addressed inclusion base; this receipt
+does not establish a packaged inclusion over an arbitrary-renaming
+base. Kernel-checked in this repository's certificate-calculus
+soundness development (the \texttt{Qtsl} package under
+\texttt{lean/qtsl}, whose per-rule statements \autoref{ch:qtsl-manual}
+quotes beside each rule), against the valuation, satisfaction, and
+validity definitions the anchor instantiates: \texttt{ProofObject.sound},
+which proves semantic validity by structural recursion on an elaborated
+proof object (module \texttt{Qtsl.Soundness}). Its Boolean face
+\texttt{check\_sound} adds nothing, since \texttt{check} is constantly
+true on that typed input.
 The HOL4 development behind the certified checker (this repository's
 \texttt{hol} tree) takes hypernet-level soundness as
 its trusted-statement target, and its composition toward the
@@ -6398,8 +6411,9 @@ layer, each named beside its statement in the body of the chapter:
   authoritative \texttt{SingleSiteSemanticUniverse} --- with strict
   projections and
   discrete double opfibrations by the generic theorems, the
-  image-level comparison cells with their structure theorem, the
-  constructible-fibre reading across the seam, the
+  componentwise image-level transport comparisons on surjective
+  state maps with their structure theorem, the constructible-fibre
+  reading across the seam, the
   acceptance batteries (unit transparency, no funnel, associativity
   modulo base transport, ideal points monoidal, judgment as fibre
   order), and the refuting fixtures (taxed and funnel compositors,
@@ -6408,7 +6422,9 @@ layer, each named beside its statement in the body of the chapter:
   compactness; clip and proper-pushforward continuity with the
   seam fixture; descent as a homeomorphism onto the projective
   limit, with the nondirected and Vietoris sharpness fixtures; the
-  record locus (single-timeline stratum) as a closed subsheaf with
+  Fell-carrier window extension and persistence for open windows and
+  proper state maps (\texttt{SuFunctor.Site.FellWindow}); the record
+  locus (single-timeline stratum) as a closed subsheaf with
   the speed-row and
   directedness fixtures and the Lipschitz-arc reading; the
   one-point compactification correspondence; the capacity
@@ -6639,8 +6655,8 @@ an abelian group every coherence axiom linearizes, derivability
 becomes exact linear algebra, and the decision procedure exhibited a
 package satisfying every stated axiom, mediating cells invertible,
 whose associator--interchange square fails at explicit small
-integers. The repair is additive and
-costs every concrete instance nothing; the audited dependency table
+integers. This abstract graded countermodel proves independence in
+the mechanized coherence package. The repair is additive; the audited dependency table
 is itself the exhibit --- the new axiom is retained with its
 independence proven in both directions by machine witness, and a
 third candidate axiom turned out to be \emph{derivable}: the audit
@@ -6703,18 +6719,11 @@ constructibility. The cartesian half of the projection
 (preimage-transport lifts; the image--preimage adjunction on class
 fibres) and the two-sided form with the site as a visible index.
 The record-space tie and horizon-pasting for the adequacy squares
-(\autoref{sec:su-adequacy}). The Fell-carrier form of the window
-assembly (\autoref{sec:su-sheaf}): the extension calculus, its
-presheaf laws, both exchange theorems, and the persistence closure
-package --- kernel-checked today over the function presentation of
-the trajectory carriers, graphs before closure under the product
-$\sigma$-algebra --- restated over the record carrier itself, with
-Borel-on-Fell as the measurability datum and the carrier's
-Fell-continuous clip as the restriction (the embedding being
-graph-then-closure, so that the presented calculus becomes the
-restated one's image along the presentation); the clip's own
-measurability is already a corollary of its landed continuity. The
-pair-sequent packaging of
+(\autoref{sec:su-adequacy}). A proof, under suitable hypotheses, of the graph-closure
+measurability assumed by the function-to-Fell penalty seam (the
+Fell-carrier window assembly itself is kernel-checked for open windows
+and proper state maps, \texttt{SuFunctor.Site.FellWindow};
+\autoref{sec:su-sheaf}). The pair-sequent packaging of
 the blocking criterion. The $\sigma$-completion of the class fibre
 (\autoref{sec:su-classes}): attitude superlevels and threshold
 families as unions of crescents over declared index families, with
@@ -6766,9 +6775,10 @@ column and the fully typed display of the monoidal package's
 batched discharge rows, with the mechanical comparison identifying
 the Grothendieck-route coherences with the classical
 decorated-cospan components --- and, for the hypernet inclusion of
-\autoref{sec:su-checker-anchor}, the full-generality rename
-transport and the double-category-library instantiation of its
-decoration functor. The logic--site contract's
+\autoref{sec:su-checker-anchor}, a packaged inclusion over an
+arbitrary-renaming base, distinct from the
+content-addressed-base \texttt{hnetInclusion}. The logic--site
+contract's
 remaining
 transports: the analytic half of the extension-theorem audit
 (objectwise-classical, per window class), the probabilistic
